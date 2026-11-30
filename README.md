@@ -20,13 +20,22 @@ pip install -e .
 ```bash
 python3 scripts/fetch_figshare.py
 ```
-2. **CPU verify** (author numbers, no GPU):
+2. **Artifact consistency check** (author `sweep.pkl.gz`, CPU — **not** counted as reproduction):
 
 ```bash
-python scripts/run_end_to_end.py verify-sweep
+python3 scripts/run_end_to_end.py verify-sweep
 ```
 
-3. **GPU** (free Colab / Kaggle first):
+3. **Independent forgotten subset** (ONNX rerun, CPU): fixed **n=1000**, **seed=42** held-out forgotten puzzles @ α=−0.5:
+
+```bash
+python3 scripts/forgotten_cpu_sharded.py --subset 1000 --subset-seed 42 --workers 2 --torch-threads 2 --shard-size 50
+# Resume: same command with --resume (default)
+```
+
+Manifest: `results/forgotten_cpu/subset_n1000_seed42/subset_manifest.json`. Summary: `results/forgotten_subset_latest.json`.
+
+4. **GPU** (free Colab / Kaggle first):
 
 ```bash
 python scripts/smoke_gpu.py
@@ -34,7 +43,7 @@ python scripts/run_end_to_end.py run-layer13
 python scripts/run_end_to_end.py forgotten
 ```
 
-4. **Modal** (after Jerry’s $100 credit — do not run paid jobs from CI/agent):
+5. **Modal independent rerun** (after Jerry’s $100 credit; layer-13 + optional full forgotten; not billed from agents):
 
 ```bash
 python modal/layer13_repro.py --dry-run

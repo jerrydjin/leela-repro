@@ -124,7 +124,7 @@ def analyze_released_sweep(
         notes.append(notes_for10k)
     _ = forgotten_pkl
 
-    verdict = evaluate_verdict(
+    _provisional_verdict = evaluate_verdict(
         VerdictInput(
             b0_mean=b0,
             m_mean=m_mean,
@@ -153,7 +153,12 @@ def analyze_released_sweep(
             "forgotten_heldout_n": n_forgotten,
             "general_forgotten_solve_pct_10k": general_forgotten_recovery,
         },
-        "verdict": verdict,
-        "verdict_note": "Pending B2 and forgotten-GPU metrics; provisional from 10k sweep only.",
+        "run_type": "artifact_consistency_check",
+        "verdict": "not_a_reproduction",
+        "artifact_check": {
+            "label": "artifact_consistency_check",
+            "provisional_pre_registered_verdict_if_treated_as_rerun": _provisional_verdict,
+            "note": "Re-analysis of author Figshare sweep.pkl.gz; independent ONNX rerun required for reproduction.",
+        },
         "notes": notes,
     }

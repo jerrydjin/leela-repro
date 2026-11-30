@@ -70,8 +70,9 @@ try:
 
     @app.local_entrypoint()
     def main() -> None:
-        print("Blocked: set MODAL_CREDIT_CLAIMED=1 after Jerry claims hackathon credit.")
+        print("Blocked until Jerry claims hackathon $100 Modal credit.")
         print("Then: modal run modal/layer13_repro.py")
+        print("Use for independent layer-13 rerun (not artifact sweep check).")
 except ImportError:
     app = None  # type: ignore
 
