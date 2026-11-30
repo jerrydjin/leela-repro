@@ -33,7 +33,9 @@ python3 scripts/forgotten_cpu_sharded.py --subset 1000 --subset-seed 42 --worker
 # Resume: same command with --resume (default)
 ```
 
-Manifest: `results/forgotten_cpu/subset_n1000_seed42/subset_manifest.json`. Summary: `results/forgotten_subset_latest.json`.
+**Primary (pre-registered):** n=1000, seed=42 — `results/forgotten_subset_latest.json`, manifest in `subset_n1000_seed42/`.
+
+**Supplementary:** full 8,595 held-out — `results/forgotten_full_latest.json`.
 
 4. **GPU** (free Colab / Kaggle first):
 
