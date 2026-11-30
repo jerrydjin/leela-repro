@@ -46,10 +46,10 @@ def analyze_released_sweep(
     puzzle_results_csv: Path | None = None,
     forgotten_pkl: Path | None = None,
 ) -> dict:
-    _ensure_upstream_import(upstream_root)
-    from leela_logit_lens.tools.concept_steering import BASELINE, heldout
+    from leela_repro.heldout import BASELINE, heldout
 
     sweep = load_sweep(sweep_path)
+    _ = upstream_root
     per_cl, _headline = heldout(sweep, n_splits=N_SPLITS, seed=0)
     layer = per_cl[per_cl["layer"] == LAYER_STR].copy()
 
@@ -68,7 +68,10 @@ def analyze_released_sweep(
     else:
         b1_mean, b1_lo, b1_hi = float("nan"), float("nan"), float("nan")
 
-    non_safety = layer[~layer["concept"].str.startswith(SAFETY_PREFIXES)]
+    non_safety = layer[
+        ~layer["concept"].str.startswith(SAFETY_PREFIXES)
+        & ~layer["concept"].str.startswith(RANDOM_PREFIX)
+    ]
     if len(non_safety):
         best = non_safety.loc[non_safety["heldout_mean"].idxmax()]
         b3_concept = str(best["concept"])
@@ -89,11 +92,37 @@ def analyze_released_sweep(
 
     forgotten_recovery = None
     n_forgotten = None
+    general_forgotten_recovery = None
+    if puzzle_results_csv and Path(puzzle_results_csv).is_file():
+        import ast
+
+        from leela_repro.heldout import BASELINE as BL
+
+        df = pd.read_csv(puzzle_results_csv, usecols=["PuzzleId", "solved_by_layer"])
+        id_order = list(sweep.columns)
+        id_to_forgotten = {}
+        for row in df.itertuples():
+            sl = ast.literal_eval(row.solved_by_layer)
+            solved = np.array([bool(sl[k]) for k in sorted(sl)])
+            id_to_forgotten[row.PuzzleId] = solved[:-1].any() and not solved[-1]
+        fg = np.array([id_to_forgotten.get(pid, False) for pid in id_order])
+        key = (CONCEPT_M, LAYER_STR, -0.5)
+        if key in sweep.index and BL in sweep.index:
+            setting = sweep.loc[key].astype(bool)
+            base = sweep.loc[BL].astype(bool)
+            if fg.any():
+                general_forgotten_recovery = 100 * setting.values[fg].mean()  # paper §3.3 on 10k
+        notes_for10k = f"10k general_forgotten solve @ fixed α=-0.5: {general_forgotten_recovery}"
+    else:
+        notes_for10k = None
+
     notes = [
         "B2 (covariance random) is not in the author sweep; run GPU harness with --arms b2.",
-        "71.7% forgotten recovery needs evaluate_steered on forgotten pkl (not in 10k sweep); run --forgotten-eval on GPU.",
+        "71.7% is on held-out forgotten pkl (8,595 puzzles), not in sweep.pkl.gz; needs ONNX evaluate_steered.",
     ]
-    _ = puzzle_results_csv, forgotten_pkl  # reserved for GPU forgotten script
+    if notes_for10k:
+        notes.append(notes_for10k)
+    _ = forgotten_pkl
 
     verdict = evaluate_verdict(
         VerdictInput(
@@ -122,6 +151,7 @@ def analyze_released_sweep(
             "B3_heldout_mean_pct": b3_mean,
             "forgotten_recovery_pct": forgotten_recovery,
             "forgotten_heldout_n": n_forgotten,
+            "general_forgotten_solve_pct_10k": general_forgotten_recovery,
         },
         "verdict": verdict,
         "verdict_note": "Pending B2 and forgotten-GPU metrics; provisional from 10k sweep only.",

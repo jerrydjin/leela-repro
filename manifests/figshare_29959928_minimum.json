@@ -1,0 +1,43 @@
+{
+  "article_id": 29959928,
+  "doi": "10.6084/m9.figshare.29959928",
+  "pinned_at_utc": "2026-11-30",
+  "files": [
+    {
+      "name": "steering.tar.gz",
+      "dest": "steering.tar.gz",
+      "md5": "3be5a2e82640c0ba41d0c2bc897ccc33",
+      "size_bytes": 49601222
+    },
+    {
+      "name": "lc0-original.onnx",
+      "dest": "lc0-original.onnx",
+      "md5": "1243ff74b88e5a31b2e07b76af060d75",
+      "size_bytes": 378669553
+    },
+    {
+      "name": "puzzles.csv",
+      "dest": "data/puzzles.csv",
+      "md5": "25c0ed4842bd5ff5e507f00ca29b4d53",
+      "size_bytes": 4705735
+    },
+    {
+      "name": "puzzle_histories.csv",
+      "dest": "data/puzzle_histories.csv",
+      "md5": "3dd6d4a7346b66ac2ff70c70228da816",
+      "size_bytes": 15582473
+    },
+    {
+      "name": "forgotten_puzzles_without_corruptions.pkl",
+      "dest": "forgotten_puzzles_without_corruptions.pkl",
+      "md5": "8673da8f3f5d34cd31769c02e33a217c",
+      "size_bytes": 5444152
+    },
+    {
+      "name": "puzzle_results.csv",
+      "dest": "results/puzzle_results.csv",
+      "md5": "4ec81e30d9dcca9032aec892eb87672b",
+      "size_bytes": 6652217
+    }
+  ]
+}

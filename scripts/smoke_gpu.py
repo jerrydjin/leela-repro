@@ -33,7 +33,7 @@ def main() -> int:
     from leela_interp import LeelaBoard, Lc0sight
     from leela_logit_lens.tools.utils import set_device
 
-    device = set_device(None)
+    device = set_device()
     model = Lc0sight(str(args.model_path), device=device)
     df = pd.read_csv(args.puzzles_csv).head(args.n_puzzles)
     ok = 0

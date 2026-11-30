@@ -71,7 +71,11 @@ def cmd_verify_sweep(args: argparse.Namespace) -> int:
         _write_trace("verify_sweep", report)
         return 2
 
-    report = analyze_released_sweep(sweep, UPSTREAM)
+    report = analyze_released_sweep(
+        sweep,
+        UPSTREAM,
+        puzzle_results_csv=Path(args.puzzle_results),
+    )
     report["status"] = "ok"
     print(json.dumps(report, indent=2))
     _write_trace("verify_sweep", report)
@@ -142,6 +146,10 @@ def main() -> int:
 
     v = sub.add_parser("verify-sweep", help="CPU check of author sweep.pkl.gz")
     v.add_argument("--sweep", default=str(REPO / "results/steering/sweep.pkl.gz"))
+    v.add_argument(
+        "--puzzle-results",
+        default=str(REPO / "results/puzzle_results.csv"),
+    )
 
     r = sub.add_parser("run-layer13", help="GPU layer-13 steering rerun via upstream")
     r.add_argument("--concept-deltas", default=str(REPO / "results/concept_deltas_raw.pkl"))
