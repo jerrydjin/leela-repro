@@ -15,7 +15,11 @@ pip install -e ./upstream
 pip install -e .
 ```
 
-1. Download Figshare deposit; extract `steering.tar.gz` → `results/steering/`, place `lc0-original.onnx` and `data/puzzles.csv` per `docs/FIGSHARE_ARTIFACTS.md`.
+1. Fetch minimum Figshare files (checksums in `manifests/figshare_29959928_minimum.json`):
+
+```bash
+python3 scripts/fetch_figshare.py
+```
 2. **CPU verify** (author numbers, no GPU):
 
 ```bash

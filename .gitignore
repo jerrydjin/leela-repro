@@ -12,6 +12,8 @@ lc0-src/
 Stockfish/
 BayesElo/
 
+.cache/
+
 # Python
 .venv/
 __pycache__/
