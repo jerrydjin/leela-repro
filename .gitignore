@@ -1,0 +1,29 @@
+# Large artifacts (from Figshare / lczero mirror)
+*.onnx
+*.pb
+*.pb.gz
+*.pkl
+*.pkl.gz
+*.tar.gz
+*.tar.bz2
+*.zst
+data/cclr/
+lc0-src/
+Stockfish/
+BayesElo/
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.dist/
+
+# Run outputs (keep small traces in git if desired)
+logs/*.log
+results/steering/
+results/steering_layer13_rerun/
+
+# Keep directory placeholders
+!logs/.gitkeep
+!results/.gitkeep
+!data/.gitkeep

@@ -1,0 +1,37 @@
+# Released code and steering artifacts (30 Nov 2026 search)
+
+## GitHub — hartigel/leela-logit-lens (GPLv3)
+
+| Item | Status |
+| --- | --- |
+| Full paper codebase | **Released** on `main` (pinned `e5b481652cabd75c8bd1ad49b185aa99ccb5cf7f`) |
+| Steering sweep driver | `upstream/scripts/concept_steering.py`, `upstream/bash_scripts/run_steering.sh` |
+| Held-out 200-split evaluator | `upstream/src/leela_logit_lens/tools/concept_steering.py::heldout` |
+| Pre-registered concept key | `threats_opponent_ph` (opponent threats, phase-independent) |
+| Workshop predecessor | Branch [`iterative-inference`](https://github.com/hartigel/leela-logit-lens/tree/iterative-inference) |
+| Modified Stockfish 8 | Submodules `stockfish-8-linux`, `stockfish-8-mac` |
+| Related repo | [hartigel/stockfish-8-mac](https://github.com/hartigel/stockfish-8-mac) (eval patches) |
+
+**No separate “steering-only” repo.** The full sweep (all concepts, 16 layers, 12 strengths, 50 random directions) is one pipeline; layer 13 opponent threats is selected in analysis, not a standalone release.
+
+## Figshare — steering sweep
+
+| Item | Status |
+| --- | --- |
+| `steering.tar.gz` | **Released** in deposit [29959928](https://doi.org/10.6084/m9.figshare.29959928) |
+| Combined table | `results/steering/sweep.pkl.gz` after extract |
+| Gradient caches | `gradient_vectors.pkl`, `layer_mean_norms.pkl` in same directory (skip re-sampling CCRL) |
+| Author verification | `upstream/notebooks/paper_numbers.ipynb` checks 92.4252% mean, 0.2453 sd, 88.56% baseline, 71.68% forgotten recovery vs paper text |
+
+## Not released as executable hackathon slice
+
+| Item | Notes |
+| --- | --- |
+| Layer-13-only sweep script | Use our `scripts/run_end_to_end.py --run-layer13` (wraps upstream with `--layers 13`) |
+| B2 covariance random directions | **Our harness only** (`src/leela_repro/covariance_vectors.py`) |
+| B3 best non-safety concept | Selected from held-out means in verify step; full re-run uses upstream `--concepts all` filtered in analysis |
+| Modal / HF Space | Not published by this agent (Michael owns Space) |
+
+## Interpretable Intelligence
+
+**Out of scope** per project rules — do not use or modify that repository.
