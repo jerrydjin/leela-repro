@@ -917,7 +917,7 @@ def aggregate_remote() -> dict:
     }
 
     report: dict[str, Any] = {
-        "source": "Modal sharded independent rerun. Held-out protocol: 200 half-splits, seed=0. Bootstrap: 1000 resamples over puzzles. B1/B2 CI: t-interval across 50 vectors.",
+        "source": "Modal independent rerun (T4). Held-out protocol: upstream heldout(), 200 half-splits, seed=0, settings stacked in combine_sweep file-name order (tie-break). Bootstrap: 1000 resamples over puzzles (seed=1). B1/B2 CI: t-interval across 50 vectors.",
         "recorded_utc": utc_now(),
         "n_config_hashes": len(hashes),
         "present": present,
@@ -931,22 +931,21 @@ def aggregate_remote() -> dict:
         report["pending"][key] = msg
 
     if present["baseline"] and present["M"] == 12:
+        # Upstream combine_sweep stacks settings in lexicographic file-name
+        # order; that order breaks ties when a strength is selected. Using
+        # numeric STRENGTHS order changes the held-out mean (92.412 vs 92.425).
         rows = []
         keys = []
         puzzle_n = len(files["baseline.pkl"]["pv"])
         dummy_ids = [str(i) for i in range(puzzle_n)]
-        for s in STRENGTHS:
-            name = f"{CONCEPT_M}_L{LAYER}_s{s}.pkl"
+        setting_names = sorted(
+            name for name in files
+            if NAME_RE.match(name) and not name.startswith("forgotten")
+        )
+        for name in setting_names:
+            m = NAME_RE.match(name)
             rows.append(np.asarray(files[name]["pv"], dtype=bool))
-            keys.append((CONCEPT_M, str(LAYER), float(s)))
-        for i in range(N_RANDOM):
-            have = [s for s in STRENGTHS if f"random_v{i}_L{LAYER}_s{s}.pkl" in files]
-            if len(have) != len(STRENGTHS):
-                continue
-            for s in STRENGTHS:
-                name = f"random_v{i}_L{LAYER}_s{s}.pkl"
-                rows.append(np.asarray(files[name]["pv"], dtype=bool))
-                keys.append((f"random_v{i}", str(LAYER), float(s)))
+            keys.append((m["concept"], m["layer"], float(m["strength"])))
         rows.append(np.asarray(files["baseline.pkl"]["pv"], dtype=bool))
         keys.append(("baseline", "none", 0.0))
         index = pd.MultiIndex.from_tuples(keys, names=["concept", "layer", "strength"])

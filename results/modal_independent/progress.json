@@ -1,0 +1,11 @@
+{
+  "phase": "done",
+  "utc": "2026-11-30T21:55:41.890177+00:00",
+  "ledger_jobs": [
+    "salvage",
+    "layer13",
+    "prepare_b2",
+    "b2",
+    "forgotten"
+  ]
+}

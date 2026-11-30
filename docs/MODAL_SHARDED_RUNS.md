@@ -48,3 +48,13 @@ This reads `/independent_runs/by_name/` on the volume, runs the official 200-spl
 ```
 
 Input artifacts (`lc0-original.onnx`, `data/puzzles.csv`, Figshare gradient caches, …) stay at the volume root and are mounted **read-only** in workers. Result writes use `Volume.batch_upload` so concurrent containers cannot clobber the input tree.
+
+## Results and provenance
+
+After the run finishes:
+
+```bash
+modal run modal/leela_independent_runs.py::aggregate
+```
+
+The table with CIs is written to `/independent_runs/results_table.json` and copied into `results/modal_independent/`. B0/M provenance (salvage vs a fresh T4 recompute) is in `docs/PROVENANCE_M_B0.md`.

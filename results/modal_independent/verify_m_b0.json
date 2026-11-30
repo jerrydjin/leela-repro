@@ -1,0 +1,24 @@
+{
+  "job": "verify_m_b0",
+  "gpu": "T4",
+  "finished_utc": "2026-11-30T22:20:05.165087+00:00",
+  "elapsed_sec": 200.46526646614075,
+  "device": "cuda",
+  "saved_source_note": "compared against /independent_runs/by_name (salvaged Modal layer13_rerun pkls)",
+  "B0": {
+    "label": "B0",
+    "fresh_pv_pct": 88.56,
+    "saved_pv_pct": 88.56,
+    "n": 10000,
+    "n_disagree": 0,
+    "identical": true
+  },
+  "M_s-0.5": {
+    "label": "M_s-0.5",
+    "fresh_pv_pct": 92.46,
+    "saved_pv_pct": 92.46,
+    "n": 10000,
+    "n_disagree": 0,
+    "identical": true
+  }
+}
