@@ -30,7 +30,7 @@ def ci_across_vectors(per_vector_means: np.ndarray, ci: float = 0.95) -> tuple[f
     m = float(per_vector_means.mean())
     if per_vector_means.size < 2:
         return m, m, m
-  # t-based margin on the mean of 50 directions
+    # t-based margin on the mean of the per-direction held-out rates
     from scipy import stats
 
     sem = stats.sem(per_vector_means, ddof=1)
