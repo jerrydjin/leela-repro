@@ -8,19 +8,22 @@ stable config hash, and existing hashes are skipped so the run can resume.
 
 One-command re-run (detach so it survives without the local client):
 
-    export PATH="/workspace/modal-venv/bin:$PATH"
-    modal run --detach modal/leela_independent_runs.py --job all --include-forgotten
+    modal run --detach modal/leela_independent_runs.py::main --job all --include-forgotten
 
-Progress / logs / aggregation:
+After the workers finish:
+
+    modal run modal/leela_independent_runs.py::aggregate
+
+Progress / logs:
 
     modal app list
     modal app logs <app-id>
     modal volume ls leela-repro-artifacts /independent_runs/configs
     modal volume get leela-repro-artifacts /independent_runs/progress.json .
-    modal run modal/leela_independent_runs.py --aggregate
 
 Never touch ii-* or inkling-* apps/volumes. Spend cap $60 (leela-* only).
-Requires MODAL_TOKEN_ID + MODAL_TOKEN_SECRET in the environment (never print them).
+Modal authentication stays in the process environment. This module does not
+print it.
 """
 
 from __future__ import annotations

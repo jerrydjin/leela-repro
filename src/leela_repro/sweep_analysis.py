@@ -80,7 +80,7 @@ def analyze_released_sweep(
         b3_concept, b3_mean = "", float("nan")
 
     if (CONCEPT_M, LAYER_STR, -0.5) in sweep.index:
-        m_point, m_lo, m_hi = bootstrap_ci(
+        _, m_lo, m_hi = bootstrap_ci(
             sweep.loc[(CONCEPT_M, LAYER_STR, -0.5)].values,
             n_resamples=N_BOOTSTRAP,
             seed=1,
@@ -109,7 +109,6 @@ def analyze_released_sweep(
         key = (CONCEPT_M, LAYER_STR, -0.5)
         if key in sweep.index and BL in sweep.index:
             setting = sweep.loc[key].astype(bool)
-            base = sweep.loc[BL].astype(bool)
             if fg.any():
                 general_forgotten_recovery = 100 * setting.values[fg].mean()  # paper §3.3 on 10k
         notes_for10k = f"10k general_forgotten solve @ fixed α=-0.5: {general_forgotten_recovery}"

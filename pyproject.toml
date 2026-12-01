@@ -28,3 +28,26 @@ leela-repro = "leela_repro.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[dependency-groups]
+ci = [
+  "pytest>=8.3",
+  "ruff>=0.8",
+  "pyright>=1.1.390",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.pyright]
+include = ["src", "tests"]
+# Pandas 3 stubs type boolean DataFrame indexing as ndarray here (13 false errors).
+ignore = ["src/leela_repro/sweep_analysis.py"]
+extraPaths = ["src"]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"
+reportMissingTypeStubs = "none"
+
+[tool.ruff]
+target-version = "py310"
+src = ["src", "tests"]

@@ -7,9 +7,6 @@ Each `(vector, layer, strength)` config is one Modal function call, mapped over 
 ## One-command launch
 
 ```bash
-export PATH="/workspace/modal-venv/bin:$PATH"
-# MODAL_TOKEN_ID / MODAL_TOKEN_SECRET must already be in the environment
-cd /workspace/ml-intern-repro/leela-repro
 modal run --detach modal/leela_independent_runs.py::main --job all --include-forgotten
 ```
 

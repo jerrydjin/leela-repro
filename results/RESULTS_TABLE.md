@@ -27,9 +27,6 @@ B0 and M pkls were computed on Modal T4 at 18:07–18:34 UTC, salvaged into the 
 ### Modal (workspace `jerrydjin`, cap **$60**)
 
 ```bash
-export PATH="/workspace/modal-venv/bin:$PATH"
-# MODAL_TOKEN_ID / MODAL_TOKEN_SECRET must already be in the environment
-cd /workspace/ml-intern-repro/leela-repro
 modal run --detach modal/leela_independent_runs.py::main --job all --include-forgotten
 # after the run:
 modal run modal/leela_independent_runs.py::aggregate

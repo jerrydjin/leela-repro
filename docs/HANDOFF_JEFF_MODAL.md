@@ -1,9 +1,5 @@
-# Handoff: Modal on Jeff's box
+# Modal rerun
 
-Agent store (readable on Jeff's machine):
+Run the independent reproduction from a clone of this repository. The launch command, aggregation command, and spend record are in the README and in `docs/MODAL_SHARDED_RUNS.md`.
 
-- `/cursor/stores/bc-e0d5d348-d74d-513a-aa50-43df7ac09da5/leela-repro-8ce8340.tar.gz`
-- `/cursor/stores/bc-e0d5d348-d74d-513a-aa50-43df7ac09da5/MANIFEST.txt`
-- `/cursor/stores/bc-e0d5d348-d74d-513a-aa50-43df7ac09da5/leela-repro-8ce8340.tar.gz.sha256`
-
-Extract, `git submodule update --init upstream`, `python3 scripts/fetch_figshare.py`, then Modal per `MANIFEST.txt`.
+Use that checkout. There is no machine-local store path to fetch.
