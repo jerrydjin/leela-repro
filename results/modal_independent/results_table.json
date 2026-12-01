@@ -1,0 +1,79 @@
+{
+  "source": "Modal independent rerun (T4). Held-out protocol: upstream heldout(), 200 half-splits, seed=0, settings stacked in combine_sweep file-name order (tie-break). Bootstrap: 1000 resamples over puzzles (seed=1). B1/B2 CI: t-interval across 50 vectors.",
+  "recorded_utc": "2026-11-30T22:16:35.948183+00:00",
+  "n_config_hashes": 665,
+  "present": {
+    "baseline": true,
+    "M": 12,
+    "B1": 600,
+    "B2": 50,
+    "forgotten": true
+  },
+  "pending": {},
+  "paper": {
+    "B0": 88.6,
+    "M": 92.43,
+    "M_sd": 0.25,
+    "forgotten": 71.7
+  },
+  "computed": {
+    "B0_full_pct": 88.56,
+    "B0_bootstrap_95ci_pct": [
+      87.91,
+      89.18025
+    ],
+    "M_heldout_mean_pct": 92.42519999999999,
+    "M_heldout_sd_pct": 0.24530354491064474,
+    "M_most_selected_strength": -0.5,
+    "M_full_at_most_selected_pct": 92.46,
+    "M_full_bootstrap_95ci_pct": [
+      91.93,
+      92.97025
+    ],
+    "M_ci_used_for_verdict_pct": [
+      91.93,
+      92.97025
+    ],
+    "B1_random_n": 50,
+    "B1_mean_pct": 88.96511999999998,
+    "B1_ci_95_across_vectors_pct": [
+      88.79769052108549,
+      89.13254947891448
+    ],
+    "B1_best_heldout_pct": 90.99510000000001,
+    "B2_n": 50,
+    "B2_mean_pct": 88.4552,
+    "B2_ci_95_across_vectors_pct": [
+      88.06536006058484,
+      88.84503993941517
+    ],
+    "B2_best_pct": 90.72,
+    "B2_protocol": "fixed strength -0.5 x layer mean norm (not 12-strength CV)",
+    "forgotten_recovery_pct": 71.68121000581733,
+    "forgotten_bootstrap_95ci_pct": [
+      70.7847585805701,
+      72.56544502617801
+    ],
+    "forgotten_n_heldout": 8595,
+    "forgotten_n_unsteered_fail": 8595
+  },
+  "verdicts": {
+    "reproduced": true,
+    "reproduced_detail": {
+      "B0_within_0.5_of_88.6": true,
+      "M_within_1.0_of_92.43": true
+    },
+    "falsified-as-stated": false,
+    "claim-holds": true,
+    "detail": {
+      "M_minus_B1": 3.460080000000005,
+      "M_minus_B2": 3.9699999999999847,
+      "M_minus_better_random": 3.460080000000005,
+      "M_CI_overlaps_better_random": false,
+      "M_CI_overlaps_B1": false,
+      "M_CI_overlaps_B2": false,
+      "forgotten_recovery_pct": 71.68121000581733
+    },
+    "inconclusive": false
+  }
+}

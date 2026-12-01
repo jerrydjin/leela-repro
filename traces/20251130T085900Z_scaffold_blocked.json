@@ -1,0 +1,15 @@
+{
+  "run_id": "20251130T085900Z_scaffold",
+  "timestamp_utc": "2026-11-30T08:59:00+00:00",
+  "mode": "scaffold",
+  "upstream_commit": "e5b481652cabd75c8bd1ad49b185aa99ccb5cf7f",
+  "gpu_available": false,
+  "smoke_test": "not_run",
+  "figshare_sweep_present": false,
+  "blocked": [
+    "Download Figshare 29959928 (steering.tar.gz, lc0-original.onnx, puzzles, forgotten pkl)",
+    "Jerry claims $100 Modal credit before modal run",
+    "Free GPU (Kaggle/Colab) for smoke + optional layer-13 rerun + forgotten eval"
+  ],
+  "next_step": "On Kaggle/Colab: pip install -e upstream -e ., fetch Figshare minimum set, python scripts/run_end_to_end.py verify-sweep"
+}

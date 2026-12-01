@@ -1,0 +1,4 @@
+This hackathon harness (everything outside `upstream/`) is GPLv3-compatible
+and documents its dependency on hartigel/leela-logit-lens (GPLv3).
+
+The `upstream/` submodule is GPLv3; see `upstream/LICENSE`.
