@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-One end-to-end entry point for the hackathon Space (Michael publishes).
+One end-to-end entry point for the hackathon Space.
 
 Phases:
   1. verify-sweep  — CPU; needs Figshare sweep.pkl.gz (+ optional puzzle_results.csv)

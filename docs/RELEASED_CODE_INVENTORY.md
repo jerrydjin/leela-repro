@@ -29,9 +29,5 @@
 | --- | --- |
 | Layer-13-only sweep script | Use our `scripts/run_end_to_end.py --run-layer13` (wraps upstream with `--layers 13`) |
 | B2 covariance random directions | **Our harness only** (`src/leela_repro/covariance_vectors.py`) |
-| B3 best non-safety concept | Selected from held-out means in verify step; full re-run uses upstream `--concepts all` filtered in analysis |
-| Modal / HF Space | Not published by this agent (Michael owns Space) |
-
-## Interpretable Intelligence
-
-**Out of scope** per project rules — do not use or modify that repository.
+| B3 best non-safety concept | Preregistered. The Modal runner has no B3 config, so B3 is absent from the results table. The verify-sweep artifact check selects one concept from the author sweep (`traces/20261130T090257Z_verify_sweep.json`, `threats_t_ph` at 90.8322%). |
+| Modal / HF Space | Space card is `space/README.md` in this repository. |

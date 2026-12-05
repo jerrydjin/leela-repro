@@ -1,6 +1,8 @@
 # Provenance of independent Modal B0 and M
 
-Short answer: **B0 and M come from actual Modal T4 `evaluate_steered` runs**, not from a copy of the Figshare artifact sweep. They were salvaged from `leela-repro-outputs:/layer13_rerun/` into `leela-repro-artifacts:/independent_runs/`. A later fresh T4 recompute of B0 and of M at strength −0.5 matched those pkls on every one of the 10,000 puzzles.
+Short answer: **B0 and M come from actual Modal T4 `evaluate_steered` runs**, not from a copy of the Figshare artifact sweep. They were salvaged from `leela-repro-outputs:/layer13_rerun/` into `leela-repro-artifacts:/independent_runs/`. The final ledger's layer-13 job then shows `ran_ok` 0 (`results/modal_independent/ledger_summary.json`): those pickles were already present. A later fresh T4 recompute of B0 and of M at strength −0.5 matched those pkls on every one of the 10,000 puzzles.
+
+The steering vector and the layer-mean norm passed into those calls are the authors' Figshare caches (`gradient_vectors.pkl`, `layer_mean_norms.pkl`), not gradients recomputed from CCRL. The same cache supplies the B1 `random_v*` directions. B2 directions are sampled by this harness.
 
 ## What the metas say
 
@@ -35,4 +37,4 @@ JSON: `results/modal_independent/verify_m_b0.json`. Official hashes were not ove
 
 ## Why the numbers also match the author sweep
 
-The salvaged Modal PV vectors are bit-identical to the corresponding rows of the Figshare `sweep.pkl.gz` (0 disagreements on B0 and all 12 M strengths). That is a **deterministic independent reproduction** of the author’s puzzle-level outcomes, not evidence that the volume files were copied out of the deposit. The Modal pkls are full `evaluate_steered` records (`fm`, `pv`, `entropy`, `strength`, `alpha`, `layer`), written during the 18:05–18:34 T4 jobs, and they reappear unchanged in a later T4 recompute.
+The salvaged Modal PV vectors are bit-identical to the corresponding rows of the Figshare `sweep.pkl.gz` (0 disagreements on B0 and all 12 M strengths). The held-out mean is then one function of that table: 200 half-splits, seed 0, file-name order for ties. M = 92.425% (paper 92.43%) is that statistic at three decimals, and the sd 0.245 is the sample standard deviation across those splits. It is not a result chosen among runs, and it is not evidence that the volume files were copied out of the deposit. The Modal pkls are full `evaluate_steered` records (`fm`, `pv`, `entropy`, `strength`, `alpha`, `layer`), written during the 18:05–18:34 T4 jobs, and they reappear unchanged in a later T4 recompute.
