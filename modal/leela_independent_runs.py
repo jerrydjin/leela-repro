@@ -21,7 +21,7 @@ Progress / logs:
     modal volume ls leela-repro-artifacts /independent_runs/configs
     modal volume get leela-repro-artifacts /independent_runs/progress.json .
 
-Never touch ii-* or inkling-* apps/volumes. Spend cap $60 (leela-* only).
+Spend cap $60 (leela-* only). Leave apps and volumes outside this reproduction alone.
 Modal authentication stays in the process environment. This module does not
 print it.
 """

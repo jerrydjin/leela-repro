@@ -1,6 +1,8 @@
 # Agent trace and log layout (for HF Hub dataset)
 
-Michael publishes the Space; this repo prepares artifacts under:
+License for this dataset: GPL-3.0.
+
+This repository prepares artifacts under:
 
 ```
 logs/           # stdout/stderr from every script invocation (including failures)

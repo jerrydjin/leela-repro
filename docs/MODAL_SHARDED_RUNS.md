@@ -1,6 +1,6 @@
 # Modal sharded independent rerun
 
-Workspace `jerrydjin`. GPU: T4 ($0.59/h). Spend cap: **$60** (count `leela-*` apps only). Do not touch `ii-*` or `inkling-*` apps or volumes.
+Workspace `jerrydjin`. GPU: T4 ($0.59/h, the rate constant in `modal/leela_independent_runs.py`). Spend cap: **$60** (count `leela-*` apps only). Leave every app and volume outside this reproduction alone. The $0.59/h figure is a rate, not a measured bill. No file in this repo records a dollar total.
 
 Each `(vector, layer, strength)` config is one Modal function call, mapped over **20 T4 containers**. Results are written to the `leela-repro-artifacts` volume under `/independent_runs/`, keyed by a stable SHA-256 prefix of the canonical config JSON. Existing hashes are skipped, so a run can resume.
 
