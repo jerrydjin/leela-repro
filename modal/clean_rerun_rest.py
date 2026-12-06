@@ -9,10 +9,12 @@ never extracted. B2 directions are re-sampled in this run from a fresh
 layer-13 activation covariance.
 
     modal run --detach modal/clean_rerun_rest.py --repo-commit <sha>
-    modal volume get leela-clean-rerun-rest-20261206 /results.json <local path>
+    modal volume get leela-clean-rerun-rest2-20261206 /results.json <local path>
 
-The orchestrator runs remotely and writes /results.json on the volume, so the
-run survives a local disconnect. Modal authentication stays in the process
+The local entrypoint only spawns the orchestrator, so the run survives a local
+disconnect. Every finished config is written to /configs/<name>.json on this
+run's volume; a relaunch on the same volume skips configs already written
+there and records each config's app id. Modal authentication stays in the process
 environment. This module does not print it.
 """
 
@@ -32,7 +34,7 @@ import modal
 
 UPSTREAM_COMMIT = "e5b481652cabd75c8bd1ad49b185aa99ccb5cf7f"
 APP_NAME = "leela-clean-rerun-rest-jerrydjin"
-VOLUME_NAME = "leela-clean-rerun-rest-20261206"
+VOLUME_NAME = "leela-clean-rerun-rest2-20261206"
 GPU = "T4"
 LAYER = 13
 CONCEPT_M = "threats_opponent_ph"
@@ -120,6 +122,9 @@ def _pack(pv) -> dict:
 @app.function(image=image, cpu=2, timeout=30 * 60, volumes={"/clean": clean_vol})
 def fetch_inputs() -> dict:
     os.makedirs("/clean/inputs", exist_ok=True)
+    if os.path.isfile("/clean/inputs_manifest.json"):
+        with open("/clean/inputs_manifest.json") as f:
+            return json.load(f)
     if os.listdir("/clean/inputs"):
         raise RuntimeError("/clean/inputs is not empty; this run must start from a fresh volume")
     meta = json.loads(
@@ -167,8 +172,7 @@ def fetch_inputs() -> dict:
             with open(f"/clean/inputs/{os.path.basename(member)}", "wb") as out:
                 out.write(data)
             extracted.append({"member": member, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
-    clean_vol.commit()
-    return {
+    manifest = {
         "figshare_article": FIGSHARE_ARTICLE,
         "files": files,
         "extracted_from_steering_tar": extracted,
@@ -176,6 +180,10 @@ def fetch_inputs() -> dict:
         "volume": VOLUME_NAME,
         "finished_utc": utc_now(),
     }
+    with open("/clean/inputs_manifest.json", "w") as f:
+        json.dump(manifest, f, indent=2)
+    clean_vol.commit()
+    return manifest
 
 
 @app.function(gpu=GPU, image=image, timeout=60 * 60, startup_timeout=15 * 60, volumes={"/clean": clean_vol})
@@ -191,6 +199,9 @@ def prepare_b2(n_vectors: int = N_B2, seed: int = SEED, n_boards: int = 2048) ->
     started = utc_now()
     os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
     clean_vol.reload()
+    if os.path.isfile("/clean/b2/meta.json"):
+        with open("/clean/b2/meta.json") as f:
+            return json.load(f)
     model = Lc0sight("/clean/inputs/lc0-original.onnx", device=set_device())
     puzzles = pd.read_csv("/clean/inputs/puzzles.csv")
     boards = []
@@ -239,8 +250,7 @@ def prepare_b2(n_vectors: int = N_B2, seed: int = SEED, n_boards: int = 2048) ->
     os.makedirs("/clean/b2", exist_ok=True)
     with open("/clean/b2/vectors.pkl", "wb") as f:
         f.write(raw)
-    clean_vol.commit()
-    return {
+    meta = {
         "job": "prepare_b2",
         "n_vectors": n_vectors,
         "n_boards": len(boards),
@@ -252,6 +262,10 @@ def prepare_b2(n_vectors: int = N_B2, seed: int = SEED, n_boards: int = 2048) ->
         "started_utc": started,
         "finished_utc": utc_now(),
     }
+    with open("/clean/b2/meta.json", "w") as f:
+        json.dump(meta, f, indent=2)
+    clean_vol.commit()
+    return meta
 
 
 @app.cls(
@@ -285,7 +299,7 @@ class Worker:
                 self.b2 = pickle.load(f)
 
     @modal.method()
-    def run_one(self, arm: str, concept: str, strength: float) -> dict:
+    def run_one(self, arm: str, concept: str, strength: float, app_id: str) -> dict:
         import torch
         from leela_logit_lens.tools.concept_steering import evaluate_steered
 
@@ -299,9 +313,11 @@ class Worker:
             vector = self.vectors[(concept, str(LAYER))]
         alpha = float(strength) * self.layer_norm
         result = evaluate_steered(self.model, self.puzzles, vector, LAYER, alpha)
-        return {
+        name = f"{concept}_L{LAYER}_s{strength}.pkl"
+        out = {
             "arm": arm,
-            "name": f"{concept}_L{LAYER}_s{strength}.pkl",
+            "name": name,
+            "modal_app_id": app_id,
             "concept": concept,
             "strength": float(strength),
             "alpha": alpha,
@@ -311,10 +327,15 @@ class Worker:
             "finished_utc": utc_now(),
             "elapsed_sec": round(time.time() - t0, 1),
         }
+        os.makedirs("/clean/configs", exist_ok=True)
+        with open(f"/clean/configs/{name}.json", "w") as f:
+            json.dump(out, f)
+        clean_vol.commit()
+        return out
 
 
 @app.function(gpu=GPU, image=image, timeout=2 * 60 * 60, startup_timeout=15 * 60, volumes={"/clean": clean_vol})
-def run_forgotten() -> dict:
+def run_forgotten(app_id: str) -> dict:
     """Same procedure as modal/leela_independent_runs.py::run_forgotten, on the fresh inputs."""
     import numpy as np
     import pandas as pd
@@ -325,6 +346,9 @@ def run_forgotten() -> dict:
     started = utc_now()
     os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
     clean_vol.reload()
+    if os.path.isfile("/clean/forgotten.json"):
+        with open("/clean/forgotten.json") as f:
+            return json.load(f)
     forgotten = pd.read_pickle("/clean/inputs/forgotten_puzzles_without_corruptions.pkl")
     general = pd.read_csv("/clean/inputs/puzzles.csv")
     hist = pd.read_csv("/clean/inputs/puzzle_histories.csv").set_index("PuzzleId")
@@ -344,8 +368,9 @@ def run_forgotten() -> dict:
     st = evaluate_steered(model, heldout_df, v, LAYER, alpha)
     un_pv = np.asarray(un["pv"], dtype=bool)
     st_pv = np.asarray(st["pv"], dtype=bool)
-    return {
+    out = {
         "job": "forgotten",
+        "modal_app_id": app_id,
         "n_forgotten_file": int(len(forgotten)),
         "n_heldout": int(len(heldout_df)),
         "heldout_puzzle_ids_sha256": hashlib.sha256("\n".join(heldout_df.PuzzleId.astype(str)).encode()).hexdigest(),
@@ -355,33 +380,46 @@ def run_forgotten() -> dict:
         "started_utc": started,
         "finished_utc": utc_now(),
     }
+    with open("/clean/forgotten.json", "w") as f:
+        json.dump(out, f)
+    clean_vol.commit()
+    return out
 
 
 @app.function(image=image, cpu=1, timeout=4 * 60 * 60, volumes={"/clean": clean_vol})
 def orchestrate(repo_commit: str, app_id: str) -> dict:
     started = utc_now()
     manifest = fetch_inputs.remote()
-    forgotten_call = run_forgotten.spawn()
+    forgotten_call = run_forgotten.spawn(app_id)
     b2_prep = prepare_b2.remote()
     jobs = [("B1", f"random_v{i}", s) for i in range(N_RANDOM) for s in STRENGTHS]
     jobs += [("B2", f"cov_v{i}", -0.5) for i in range(N_B2)]
+    clean_vol.reload()
+    done = set(os.listdir("/clean/configs")) if os.path.isdir("/clean/configs") else set()
+    pending = [j for j in jobs if f"{j[1]}_L{LAYER}_s{j[2]}.pkl.json" not in done]
+    print(f"{len(jobs)} jobs, {len(jobs) - len(pending)} already written on this volume, {len(pending)} to run", flush=True)
     worker = Worker()
-    configs = []
     errors = []
-    for i, res in enumerate(worker.run_one.starmap(jobs, order_outputs=False, return_exceptions=True), start=1):
+    for i, res in enumerate(
+        worker.run_one.starmap([(*j, app_id) for j in pending], order_outputs=False, return_exceptions=True), start=1
+    ):
         if isinstance(res, Exception):
             errors.append(f"{type(res).__name__}: {res}")
-        else:
-            configs.append(res)
-        if i % 25 == 0 or i == len(jobs):
-            print(f"progress {i}/{len(jobs)} errors={len(errors)} {utc_now()}", flush=True)
+        if i % 25 == 0 or i == len(pending):
+            print(f"progress {i}/{len(pending)} errors={len(errors)} {utc_now()}", flush=True)
     forgotten = forgotten_call.get()
+    clean_vol.reload()
+    configs = []
+    for name in sorted(os.listdir("/clean/configs")):
+        with open(f"/clean/configs/{name}") as f:
+            configs.append(json.load(f))
     out = {
         "mode": "clean_modal_rerun_b1_b2_forgotten",
-        "started_utc": started,
+        "orchestrator_started_utc": started,
         "finished_utc": utc_now(),
         "modal_app_name": APP_NAME,
-        "modal_app_id": app_id,
+        "modal_app_id_final": app_id,
+        "modal_app_ids": sorted({c["modal_app_id"] for c in configs} | {forgotten["modal_app_id"]}),
         "modal_volume": VOLUME_NAME,
         "gpu": GPU,
         "repo_commit": repo_commit,
@@ -407,5 +445,5 @@ def orchestrate(repo_commit: str, app_id: str) -> dict:
 
 @app.local_entrypoint()
 def main(repo_commit: str) -> None:
-    print(f"app_id={app.app_id} started={utc_now()}", flush=True)
-    print(json.dumps(orchestrate.remote(repo_commit, app.app_id)), flush=True)
+    call = orchestrate.spawn(repo_commit, app.app_id)
+    print(f"app_id={app.app_id} orchestrator_call={call.object_id} spawned={utc_now()}", flush=True)
