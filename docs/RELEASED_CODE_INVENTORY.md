@@ -28,6 +28,6 @@
 | Item | Notes |
 | --- | --- |
 | Layer-13-only sweep script | Use our `scripts/run_end_to_end.py --run-layer13` (wraps upstream with `--layers 13`) |
-| B2 covariance random directions | **Our harness only** (`src/leela_repro/covariance_vectors.py`) |
+| B2 covariance random directions | **Our harness only** (`src/leela_repro/covariance_vectors.py`; the clean rerun re-sampled them in `modal/clean_rerun_rest.py`, trace `traces/20261206T011622Z_clean_modal_rerun_b1_b2_forgotten.json`) |
 | B3 best non-safety concept | Preregistered. The Modal runner has no B3 config, so B3 is absent from the results table. The verify-sweep artifact check selects one concept from the author sweep (`traces/20261130T090257Z_verify_sweep.json`, `threats_t_ph` at 90.8322%). |
 | Modal / HF Space | Space card is `space/README.md` in this repository. |
