@@ -21,7 +21,7 @@
 | `steering.tar.gz` | **Released** in deposit [29959928](https://doi.org/10.6084/m9.figshare.29959928) |
 | Combined table | `results/steering/sweep.pkl.gz` after extract |
 | Gradient caches | `gradient_vectors.pkl`, `layer_mean_norms.pkl` in same directory (skip re-sampling CCRL) |
-| Author verification | `upstream/notebooks/paper_numbers.ipynb` checks 92.4252% mean, 0.2453 sd, 88.56% baseline, 71.68% forgotten recovery vs paper text |
+| Author verification | `upstream/notebooks/paper_numbers.ipynb` prints 92.4252% mean, 0.2453 sd, 88.56% baseline, 71.681210% forgotten recovery. The same mean and sd floats are in `traces/20261130T090257Z_verify_sweep.json` at 09:02:57Z, before the Modal apps |
 
 ## Not released as executable hackathon slice
 

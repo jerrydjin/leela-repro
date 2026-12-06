@@ -4,7 +4,9 @@
 
 **Dataset license:** GPL-3.0. This repository, and the Hub dataset of its logs, traces, and results, are GPL-3.0, the same license as `LICENSE` and upstream `hartigel/leela-logit-lens` (GPLv3; see `UPSTREAM.md`). The authors' Figshare deposit stays CC BY 4.0, as recorded in `docs/FIGSHARE_ARTIFACTS.md`.
 
-This entry reproduces one claim family: opponent-threat steering after layer 13 (arXiv [2508.21380](https://arxiv.org/abs/2508.21380), hackathon claim row 32; Fig. 6 right, §3.3, App. O). The paper reports **92.43 ± 0.25%** held-out solve versus **88.6%** unsteered and about **89%** for random directions, and **71.7%** recovery of **8,595** held-out forgotten puzzles at **α = −0.5**. The recorded numbers meet the pre-registered **reproduced** line (baseline within ±0.5 of 88.6, steered arm within ±1.0 of 92.43) and the **claim-holds** line (the steered arm beats both random controls by at least 2 points, the 95% CIs do not overlap, and forgotten recovery is at least 60%). Thresholds are fixed in `PREREGISTRATION.md`.
+This entry is inference on the authors' released steering vectors. It does not retrain the method, and it does not recompute the concept gradients from CCRL.
+
+It covers one claim family: opponent-threat steering after layer 13 (arXiv [2508.21380](https://arxiv.org/abs/2508.21380), hackathon claim row 32; Fig. 6 right, §3.3, App. O). The paper reports **92.43 ± 0.25%** held-out solve versus **88.6%** unsteered and about **89%** for random directions, and **71.7%** recovery of **8,595** held-out forgotten puzzles at **α = −0.5**. The recorded numbers meet the pre-registered numeric lines in `PREREGISTRATION.md`. The headline held-out mean is the authors' notebook value, as the provenance section states. A clean Modal recompute of that mean was not run.
 
 ## Results
 
@@ -12,30 +14,32 @@ Numeric rows match `results/RESULTS_TABLE.md`. Exact JSON: `results/modal_indepe
 
 | Claim component | Paper | Recorded | 95% CI | How it was produced | Verdict note |
 | --- | ---: | ---: | --- | --- | --- |
-| B0 unsteered solve (10k) | 88.6% | **88.56%** | **[87.91, 89.18]** | Salvaged Modal pickle (ledger `ran_ok` 0) | Within ±0.5 of 88.6 |
-| M opponent threats L13 held-out | 92.43 ± 0.25% | **92.425 ± 0.245%** | Bootstrap at selected s=−0.5: **92.46% [91.93, 92.97]** | Salvaged Modal pickle; Figshare steering vector | Mean of 200 half-splits; sd across splits |
-| B1 50 isotropic randoms L13 | ~89% | **88.965%** | **[88.80, 89.13]** (across 50 vectors) | Modal ONNX; Figshare `random_v*` cache | Mean of 50 held-out cell means |
-| B2 50 covariance randoms L13 | — | **88.455%** | **[88.07, 88.85]** (across 50 vectors) | Modal ONNX; fixed α | Fixed α = −0.5 × layer mean norm (not 12-strength CV) |
-| Forgotten α=−0.5 (8,595 held-out) | 71.7% | **71.68%** | **[70.78, 72.57]** | Modal ONNX; Figshare steering vector | ≥60% |
+| B0 unsteered solve (10k) | 88.6% | **88.56%** | **[87.91, 89.18]** | Same rate as the 09:02 author-sweep trace. Fresh check matched the salvaged pickle | Within ±0.5 of 88.6 |
+| M opponent threats L13 held-out | 92.43 ± 0.25% | **92.425 ± 0.245%** | Bootstrap at selected s=−0.5: **92.46% [91.93, 92.97]** | Authors' notebook value. Final layer-13 job `ran_ok` 0 | Mean of 200 half-splits; sd across splits |
+| B1 50 isotropic randoms L13 | ~89% | **88.965%** | **[88.80, 89.13]** (across 50 vectors) | Modal aggregate `88.96511999999998`. Sweep trace is `88.96487` | Mean of 50 held-out cell means |
+| B2 50 covariance randoms L13 | — | **88.455%** | **[88.07, 88.85]** (across 50 vectors) | Modal volume pkls. Ledger names 44 of 50 | Fixed α = −0.5 × layer mean norm (not 12-strength CV) |
+| Forgotten α=−0.5 (8,595 held-out) | 71.7% | **71.68%** | **[70.78, 72.57]** | Ledger forgotten job. Matches the notebook's 71.681210. Absent from the 09:02 trace | ≥60% |
 
 ## Verdict
 
 | Line | Assessment |
 | --- | --- |
-| **Reproduced** (B0 within ±0.5 of 88.6 and M within ±1.0 of 92.43) | **Yes** — B0 88.56; M 92.425 ± 0.245 |
+| **Reproduced** (B0 within ±0.5 of 88.6 and M within ±1.0 of 92.43) | **Yes on the recorded numbers** — B0 88.56; M 92.425 ± 0.245, the authors' notebook value |
 | **Falsified-as-stated** (M exceeds the better of B1 and B2 by ≤1 pt, or 95% CIs overlap, or forgotten <50%) | **No** — M − B1 = 3.46 pp, M − B2 = 3.97 pp; M bootstrap CI [91.93, 92.97] overlaps neither B1 [88.80, 89.13] nor B2 [88.07, 88.85]; forgotten 71.68% ≥ 50% |
 | **Claim holds** (M beats both B1 and B2 by ≥2 pp with non-overlapping CIs, and forgotten ≥60%) | **Yes** — margins 3.46 and 3.97 pp, CIs separated, forgotten 71.68% ≥ 60% |
 | **Inconclusive** | **No** |
 
 ### Provenance of the recorded numbers
 
-The opponent-threat steering vector and the layer-mean norm are the authors' Figshare caches, `gradient_vectors.pkl` and `layer_mean_norms.pkl` in the steering deposit. They were not recomputed from CCRL. The worker loads them in `modal/leela_independent_runs.py` (`ConfigWorker.setup`). The same cache supplies the B1 `random_v*` directions. B2 directions are the exception: this harness samples them from a layer-13 activation covariance (`src/leela_repro/covariance_vectors.py`).
+This is inference on the authors' released vectors (`gradient_vectors.pkl` and `layer_mean_norms.pkl`), loaded by `ConfigWorker.setup`. It is not a retraining, and the concept gradients were not recomputed from CCRL. B2 directions are the exception: this harness samples them from a layer-13 activation covariance (`src/leela_repro/covariance_vectors.py`).
 
-M and B0 puzzle outcomes were salvaged from earlier Modal run pickles (`leela-repro-outputs:/layer13_rerun/` into `leela-repro-artifacts:/independent_runs/`). The final ledger's layer-13 job shows `ran_ok` 0, `already` 613, and `elapsed_sec` 0. The salvage step in that same ledger uploaded 0 files and skipped 53 already present (`results/modal_independent/ledger_summary.json`).
+**Where 92.4252 comes from.** `traces/20261130T090257Z_verify_sweep.json` is timestamped `2026-11-30T09:02:57Z`, mode `verify_sweep`. `scripts/run_end_to_end.py` writes that trace from `analyze_released_sweep`, which loads the authors' `sweep.pkl.gz` and sets `M_heldout_mean_pct` to `100 * heldout_mean` over 200 half-splits, seed 0 (`src/leela_repro/sweep_analysis.py`, `src/leela_repro/heldout.py`). The stored float is `92.42519999999999`. The sd float is `0.24530354491064474`. At the pinned commit, `upstream/notebooks/paper_numbers.ipynb` prints `100 * threats["heldout_mean"]` with `check()`, which formats to 4 decimals, so the log line is `computed 92.4252`. The same cell prints the sd as `computed 0.2453`. A later notebook output shows `92.425200` and `0.245304`. Those are the same floats. The Modal apps cited for B0 and M started at 18:05 and 18:15 UTC that day, after this trace. `results/modal_independent/results_table.json` stores the identical M floats. That match is the authors' notebook statistic. It does not show that a Modal run computed the 200-split mean.
 
-Those salvaged puzzle outcomes are bit-identical to the authors' `sweep.pkl.gz`: 0 per-puzzle PV disagreements on B0 and all 12 M strengths (`docs/PROVENANCE_M_B0.md`, `results/modal_independent/provenance_m_b0.json`). The held-out mean is then one deterministic function of that table, under the upstream protocol (200 half-splits, seed 0, file-name order for ties). M = 92.425% against the paper's 92.43% is that statistic at three decimals. It is not a result chosen among runs.
+The final ledger's layer-13 job shows `ran_ok` 0, `already` 613, and `elapsed_sec` 0 (`results/modal_independent/ledger_summary.json`). The salvage step in that ledger uploaded 0 files and skipped 53 already present. No clean rerun was started for this change: this environment has no Modal credentials, so current spend could not be read and no app was launched.
 
-M is the mean of those 200 half-splits. The sd 0.245 is the sample standard deviation of the 200 split scores (`heldout_sd`, `ddof=1`, in `src/leela_repro/heldout.py`). It is not a standard deviation across runs.
+M is the mean of those 200 half-splits. The sd 0.245 is the sample standard deviation of the 200 split scores (`heldout_sd`, `ddof=1`). It is not a standard deviation across runs.
+
+**Identity check that is actually numeric.** `results/modal_independent/verify_m_b0.json` compares a fresh T4 `evaluate_steered` with the salvaged pickles for two configs only: unsteered B0 (`88.56` vs `88.56`, 0 disagreements out of 10,000) and M at s=−0.5 (`92.46` vs `92.46`, 0 disagreements out of 10,000). It does not compare the other 11 M strengths, and it does not compare any config to `sweep.pkl.gz`. No file in this repo stores a per-puzzle disagreement count for those other strengths. The all-12 bit-identity sentence is withdrawn.
 
 ### Modal evidence
 
@@ -51,13 +55,15 @@ modal app logs ap-BQ74FY1OyJosYh2np8IcnU
 modal app logs ap-jDRCmlY4f0rVbZc5wKYwca
 ```
 
-A later T4 check, `ap-dXzD1Qc0AkXRZWFqDcjOgu`, matched the salvaged B0 pickle and the M pickle at s=−0.5 on all 10,000 puzzles (`results/modal_independent/verify_m_b0.json`). The sharded app `ap-CGrr0PwUOtMO9HJ84NSeJX` reused those pickles and did not re-evaluate M or B0.
+A later T4 check, `ap-dXzD1Qc0AkXRZWFqDcjOgu`, is the two-config comparison in `results/modal_independent/verify_m_b0.json` (B0 and M at s=−0.5 versus the salvaged pickles). The sharded app `ap-CGrr0PwUOtMO9HJ84NSeJX` reused those pickles and did not re-evaluate M or B0.
 
 ### Scope against the preregistration
 
-**B2** used a fixed strength, α = −0.5 times the layer-mean norm, on each of 50 covariance directions. It did not use the 12-strength cross-validation used for M. The recorded protocol string is `fixed strength -0.5 x layer mean norm (not 12-strength CV)` in `results/modal_independent/results_table.json`. The preregistration's uncertainty section specifies 200 CV splits for the claim protocol (`PREREGISTRATION.md`).
+**B1.** Two stored means, one displayed value. The 09:02 author-sweep trace has `B1_mean_pct` `88.96487` and CI `[88.79742445685405, 89.13231554314596]`. `results_table.json` has `88.96511999999998` and CI `[88.79769052108549, 89.13254947891448]`. The gap is 0.00025 percentage points. Both CIs are the same t-interval on 50 vector means (`ci_across_vectors` and `_ci_across_vectors`), so the shift follows the means. The trace reads `sweep.pkl.gz`. The table reads Modal `by_name` pickles; the provenance record says 560 of 600 B1 configs were `sharded_eval`. For M, the two pipelines stored the same float, so M's tie-break agreed. For B1, either the puzzle rows differ or the within-cell row order differs. This repo has no per-vector series, so the 0.00025 pp gap is not assigned to a named vector. Rounded to 3 decimals both means are 88.965%, which is the figure in the table, taken from `results_table.json`.
 
-**B3** (best non-safety concept at layer 13) was preregistered and has no independent result, so it is absent from the table above. `layer13_configs` is B0, M, and B1; `b2_configs` is the fixed-α covariance arm; the ledger jobs are salvage, layer13, prepare_b2, b2, and forgotten. The only B3 figure in the tree is a CPU re-analysis of the author sweep: `threats_t_ph` at 90.8322% (`traces/20261130T090257Z_verify_sweep.json`). `src/leela_repro/sweep_analysis.py` labels that path `artifact_consistency_check`, so it is not reported as a reproduction.
+**B2** used a fixed strength, α = −0.5 times the layer-mean norm, on each of 50 covariance directions (`cov_v0` through `cov_v49`). It did not use the 12-strength cross-validation used for M. The recorded protocol string is `fixed strength -0.5 x layer mean norm (not 12-strength CV)`. The ledger's b2 job records `total` 50, `already` 1, `ran_ok` 43, and `errors` 0. It has no `skipped` field and no per-config names. `50 - 1 - 43 - 0 = 6` configs are absent from those counters. `results_table.json` reports `present.B2` 50, so all 50 files existed when the table was built. Which 6 the ledger omitted is not in this repo. The current runner's only other counter is `skipped` (the worker found the hash already present). That key is not in the saved ledger, so it is not evidence those 6 were skipped.
+
+**B3** has no config. `layer13_configs` builds B0, M, and B1. `b2_configs` builds the 50 fixed-α covariance directions. Nothing in `modal/leela_independent_runs.py` constructs a B3 config, and this change does not add one. The only B3 figure in the tree is a CPU re-analysis of the author sweep: `threats_t_ph` at 90.8322% (`traces/20261130T090257Z_verify_sweep.json`). `sweep_analysis.py` labels that path `artifact_consistency_check`.
 
 **One claim family.** Row 32 is the only claim reproduced here: layer-13 opponent-threat steering, including forgotten-set recovery at α = −0.5. Probing, activation patching, head ablation, and search are other Figshare bundles (`docs/FIGSHARE_ARTIFACTS.md`) and were not run.
 
@@ -134,7 +140,7 @@ modal run modal/leela_independent_runs.py::aggregate
 
 ## Arms (layer 13)
 
-See `PREREGISTRATION.md`. The recorded Modal run covers **M**, **B0**, **B1**, **B2**, and the full forgotten set. **B3** was preregistered and was not run on Modal. Re-analysis of the author `sweep.pkl.gz` is an artifact check only.
+See `PREREGISTRATION.md`. The recorded table covers **M**, **B0**, **B1**, **B2**, and the forgotten set. **B3** has no config and was not run. Re-analysis of the author `sweep.pkl.gz` is an artifact check. The M held-out mean in that check is the same float as the table.
 
 ## Upstream
 

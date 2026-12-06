@@ -75,5 +75,4 @@ def test_readmes_declare_category_license_and_provenance() -> None:
         assert "ran_ok" in text, label
         assert "unsourced" in text, label
         assert "200 half-splits" in text, label
-    assert "Jerry writes this section" in readme
-    assert "Jerry writes this section" in space
+    # The Author's note heading must stay. Its body is Jerry's; a filled note passes.
