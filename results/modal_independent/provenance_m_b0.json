@@ -1,6 +1,6 @@
 {
   "question": "Did a Modal run independently produce the headline held-out mean, or does that number match the authors' notebook?",
-  "answer": "The headline matches the authors' notebook. traces/20261130T090257Z_verify_sweep.json at 2026-11-30T09:02:57Z stores M_heldout_mean_pct 92.42519999999999 and M_heldout_sd_pct 0.24530354491064474 from analyze_released_sweep on the authors' sweep.pkl.gz (200 half-splits, seed 0). paper_numbers.ipynb prints that mean as computed 92.4252. results_table.json stores the same floats. The Modal apps below started at 18:05 and 18:15 UTC, after that trace, and the final layer-13 ledger job has ran_ok 0. A fresh T4 recompute (verify_m_b0.json) matched the salvaged pickles for B0 and for M at s=-0.5 only, 0 disagreements out of 10000, rates 88.56 and 92.46. No file stores a per-puzzle comparison of the other 11 M strengths, or of B0, to sweep.pkl.gz. This is inference on the authors' released vectors, not a retraining.",
+  "answer": "The headline matches the authors' notebook, and a clean Modal rerun reproduced it. traces/20261130T090257Z_verify_sweep.json at 2026-11-30T09:02:57Z stores M_heldout_mean_pct 92.42519999999999 and M_heldout_sd_pct 0.24530354491064474 from analyze_released_sweep on the authors' sweep.pkl.gz (200 half-splits, seed 0), before the earlier Modal apps, whose M and B0 pickles were salvaged (final layer-13 ledger job ran_ok 0). On 2026-12-06 app ap-in0qQopWPIiwtTK1qGthu4 downloaded the Figshare inputs fresh onto a new volume, ran B0 and all 12 M strengths on T4, and the CPU held-out aggregate gave B0 88.56, M 92.42519999999999, sd 0.24530354491064474 (difference 0.0), with 0 per-puzzle disagreements against sweep.pkl.gz across 130000 outcomes. B1, B2 and forgotten were not rerun. This is inference on the authors' released vectors, not a retraining.",
   "checks": {
     "meta_source": "All 12 M pkls and baseline.pkl have source salvaged:leela-repro-outputs:/layer13_rerun/<name>. 560 B1 configs are recorded as sharded_eval. The b2 ledger names already 1 and ran_ok 43 of total 50 and does not name the other 6; results_table.json present.B2 is 50. Forgotten is a separate ledger job.",
     "output_volume_mtimes_utc": {
@@ -25,6 +25,19 @@
       "fresh_B0_pct": 88.56,
       "fresh_M_s-0.5_pct": 92.46,
       "details": "results/modal_independent/verify_m_b0.json"
+    },
+    "clean_rerun": {
+      "app": "ap-in0qQopWPIiwtTK1qGthu4",
+      "started_utc": "2026-12-06T00:09:13.304795+00:00",
+      "finished_utc": "2026-12-06T00:13:31.566964+00:00",
+      "trace": "traces/20261206T000911Z_clean_modal_rerun_m_b0.json",
+      "summary": "results/clean_rerun/20261206T000911Z_summary.json",
+      "B0_pct": 88.56,
+      "M_heldout_mean_pct": 92.42519999999999,
+      "M_heldout_sd_pct": 0.24530354491064474,
+      "disagreements_vs_authors_sweep": 0,
+      "n_outcomes_compared": 130000,
+      "covers": "B0 and 12 M strengths only"
     }
   }
 }
