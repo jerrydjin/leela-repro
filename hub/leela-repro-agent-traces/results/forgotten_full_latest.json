@@ -1,0 +1,21 @@
+{
+  "run_type": "independent_onnx_rerun",
+  "role": "supplementary_full_population",
+  "mode": "full",
+  "n_evaluated": 8595,
+  "n_full_heldout_population": 8595,
+  "n_baseline_unsolved": 8595,
+  "n_recovered": 6161,
+  "recovery_pct": 71.68121000581733,
+  "recovery_ci_95": [70.73851076207097, 72.65852239674228],
+  "bootstrap_resamples": 1000,
+  "bootstrap_seed": 0,
+  "paper_recovery_pct": 71.7,
+  "claim_holds_bar_pct": 60.0,
+  "falsified_bar_pct": 50.0,
+  "forgotten_verdict_line": "forgotten arm supports claim-holds (>=60% recovery)",
+  "output_dir": "results/forgotten_cpu/full",
+  "log": "logs/forgotten_full_8595.log",
+  "throughput_puzzles_per_sec": 14.324841167689113,
+  "wall_sec": 600.0066527360001
+}

@@ -1,0 +1,277 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/jerrydjin/main/ap-5QNYdDTaYcvGxKynAkPn5V
+✓ Created objects.
+├── ✓ Uploaded [repo]/modal/clean_rerun_rest.py
+├── ✓ Created Function fetch_inputs.
+├── ✓ Created Function prepare_b2.
+├── ✓ Created Function run_forgotten.
+├── ✓ Created Function Worker.*.
+└── ✓ Created Function orchestrate.
+app_id=ap-5QNYdDTaYcvGxKynAkPn5V started=2026-12-06T00:27:04.000244+00:00
+CUDA is available. Using GPU.
+Using device: cuda
+CUDA is available. Using GPU.
+Using device: cuda
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+CUDA is available. Using GPU.
+Using device: cuda
+CUDA is available. Using GPU.
+Using device: cuda
+CUDA is available. Using GPU.
+Using device: cuda
+CUDA is available. Using GPU.
+Using device: cuda
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+CUDA is available. Using GPU.
+Using device: cuda
+CUDA is available. Using GPU.
+Using device: cuda
+CUDA is available. Using GPU.
+Using device: cuda
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+CUDA is available. Using GPU.
+Using device: cuda
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+CUDA is available. Using GPU.
+Using device: cuda
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+progress 25/650 errors=0 2026-12-06T00:35:00.577018+00:00
+CUDA is available. Using GPU.
+Using device: cuda
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+progress 50/650 errors=0 2026-12-06T00:39:21.854066+00:00
+progress 75/650 errors=0 2026-12-06T00:43:19.951628+00:00
+progress 100/650 errors=0 2026-12-06T00:47:39.413170+00:00
+progress 125/650 errors=0 2026-12-06T00:51:33.222665+00:00
+progress 150/650 errors=0 2026-12-06T00:55:58.007080+00:00
+[modal-client] 2026-12-06T00:58:36+0000 Received a cancellation signal while processing input ('in-01M94BYH0EZYNBC6MV4K9Q58RK:1796516824079-0',)
+an error occurred during closing of asynchronous generator <async_generator object _map_helper at 0x2baa21ba9440>
+asyncgen: <async_generator object _map_helper at 0x2baa21ba9440>
+Traceback (most recent call last):
+  File "/pkg/modal/_utils/async_utils.py", line 858, in __iter__
+    yield from run_async_gen(runner, self._async_iterable)
+  File "/pkg/modal/_utils/async_utils.py", line 958, in run_async_gen
+    next_yield = runner.run(gen.asend(next_send))  # type: ignore[arg-type]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/synchronicity/async_utils.py", line 82, in run
+    return self._loop.run_until_complete(wrapper_coro())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 641, in run_until_complete
+    self.run_forever()
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 608, in run_forever
+    self._run_once()
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 1898, in _run_once
+    event_list = self._selector.select(timeout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/selectors.py", line 468, in select
+    fd_event_list = self._selector.poll(timeout, max_ev)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_container_entrypoint.py", line 258, in _cancel_input_signal_handler
+    raise InputCancellation("Input was cancelled by user")
+modal.exception.InputCancellation: Input was cancelled by user
+
+During handling of the above exception, another exception occurred:
+
+RuntimeError: aclose(): asynchronous generator is already running
+an error occurred during closing of asynchronous generator <async_generator object async_merge at 0x2baa21b9ca50>
+asyncgen: <async_generator object async_merge at 0x2baa21b9ca50>
+Traceback (most recent call last):
+  File "/pkg/modal/_utils/async_utils.py", line 858, in __iter__
+    yield from run_async_gen(runner, self._async_iterable)
+  File "/pkg/modal/_utils/async_utils.py", line 958, in run_async_gen
+    next_yield = runner.run(gen.asend(next_send))  # type: ignore[arg-type]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/synchronicity/async_utils.py", line 82, in run
+    return self._loop.run_until_complete(wrapper_coro())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 641, in run_until_complete
+    self.run_forever()
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 608, in run_forever
+    self._run_once()
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 1898, in _run_once
+    event_list = self._selector.select(timeout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/selectors.py", line 468, in select
+    fd_event_list = self._selector.poll(timeout, max_ev)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_container_entrypoint.py", line 258, in _cancel_input_signal_handler
+    raise InputCancellation("Input was cancelled by user")
+modal.exception.InputCancellation: Input was cancelled by user
+
+During handling of the above exception, another exception occurred:
+
+RuntimeError: aclose(): asynchronous generator is already running
+an error occurred during closing of asynchronous generator <async_generator object Synchronizer._run_generator_async at 0x2baa21aa3ba0>
+asyncgen: <async_generator object Synchronizer._run_generator_async at 0x2baa21aa3ba0>
+Traceback (most recent call last):
+  File "/pkg/modal/_utils/async_utils.py", line 858, in __iter__
+    yield from run_async_gen(runner, self._async_iterable)
+  File "/pkg/modal/_utils/async_utils.py", line 958, in run_async_gen
+    next_yield = runner.run(gen.asend(next_send))  # type: ignore[arg-type]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/synchronicity/async_utils.py", line 82, in run
+    return self._loop.run_until_complete(wrapper_coro())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 641, in run_until_complete
+    self.run_forever()
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 608, in run_forever
+    self._run_once()
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 1898, in _run_once
+    event_list = self._selector.select(timeout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/selectors.py", line 468, in select
+    fd_event_list = self._selector.poll(timeout, max_ev)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_container_entrypoint.py", line 258, in _cancel_input_signal_handler
+    raise InputCancellation("Input was cancelled by user")
+modal.exception.InputCancellation: Input was cancelled by user
+
+During handling of the above exception, another exception occurred:
+
+RuntimeError: aclose(): asynchronous generator is already running
+an error occurred during closing of asynchronous generator <async_generator object _starmap_async at 0x2baa21b917e0>
+asyncgen: <async_generator object _starmap_async at 0x2baa21b917e0>
+Traceback (most recent call last):
+  File "/pkg/modal/_utils/async_utils.py", line 858, in __iter__
+    yield from run_async_gen(runner, self._async_iterable)
+  File "/pkg/modal/_utils/async_utils.py", line 958, in run_async_gen
+    next_yield = runner.run(gen.asend(next_send))  # type: ignore[arg-type]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/synchronicity/async_utils.py", line 82, in run
+    return self._loop.run_until_complete(wrapper_coro())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 641, in run_until_complete
+    self.run_forever()
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 608, in run_forever
+    self._run_once()
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 1898, in _run_once
+    event_list = self._selector.select(timeout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/selectors.py", line 468, in select
+    fd_event_list = self._selector.poll(timeout, max_ev)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_container_entrypoint.py", line 258, in _cancel_input_signal_handler
+    raise InputCancellation("Input was cancelled by user")
+modal.exception.InputCancellation: Input was cancelled by user
+
+During handling of the above exception, another exception occurred:
+
+RuntimeError: aclose(): asynchronous generator is already running
+[modal-client] 2026-12-06T00:58:36+0000 Successfully canceled input ('in-01M94BYH0EZYNBC6MV4K9Q58RK:1796516824079-0',)
+unhandled exception during asyncio.run() shutdown
+task: <Task finished name='Task-9407' coro=<UnaryUnaryWrapper.__call__() done, defined at /pkg/modal/_grpc_client.py:116> exception=ClientClosed(48009702314640)>
+Traceback (most recent call last):
+  File "/pkg/modal/_grpc_client.py", line 164, in direct
+    return await self.client._call_unary(self.wrapped_method, req, timeout=timeout, metadata=metadata)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/client.py", line 593, in _call_unary
+    return await self._call_safely(coro, grpclib_method.name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/client.py", line 546, in _call_safely
+    raise ClientClosed(id(self)) from None
+modal.exception.ClientClosed: 48009702314640
+an error occurred during closing of asynchronous generator <async_generator object _map_invocation_inputplane at 0x2baa240cd010>
+asyncgen: <async_generator object _map_invocation_inputplane at 0x2baa240cd010>
+RuntimeError: aclose(): asynchronous generator is already running
+an error occurred during closing of asynchronous generator <async_generator object _Function._map at 0x2baa21e22020>
+asyncgen: <async_generator object _Function._map at 0x2baa21e22020>
+Traceback (most recent call last):
+  File "/pkg/modal/_object.py", line 62, in wrapped
+    yield item
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/pkg/modal/_object.py", line 60, in wrapped
+    async with aclosing(method(self, *args, **kwargs)) as stream:
+  File "/pkg/modal/_utils/async_utils.py", line 979, in __aexit__
+    await self.agen.aclose()
+RuntimeError: aclose(): asynchronous generator is already running
+an error occurred during closing of asynchronous generator <async_generator object async_merge at 0x2baa21b9d010>
+asyncgen: <async_generator object async_merge at 0x2baa21b9d010>
+RuntimeError: aclose(): asynchronous generator is already running
+Task was destroyed but it is pending!
+task: <Task pending name='Task-55' coro=<async_merge.<locals>.producer() running at /pkg/modal/_utils/async_utils.py:1111> wait_for=<Future pending cb=[shield.<locals>._outer_done_callback() at /usr/local/lib/python3.11/asyncio/tasks.py:908, Task.task_wakeup()]> cb=[_wait.<locals>._on_completion() at /usr/local/lib/python3.11/asyncio/tasks.py:519]>
+Exception ignored in: <coroutine object async_merge.<locals>.producer at 0x2baa21e22240>
+Traceback (most recent call last):
+  File "/pkg/modal/_utils/async_utils.py", line 1114, in producer
+    await queue.put(ExceptionWrapper(e))
+  File "/usr/local/lib/python3.11/asyncio/queues.py", line 135, in put
+    return self.put_nowait(item)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/queues.py", line 147, in put_nowait
+    self._wakeup_next(self._getters)
+  File "/usr/local/lib/python3.11/asyncio/queues.py", line 63, in _wakeup_next
+    waiter.set_result(None)
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 762, in call_soon
+    self._check_closed()
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 520, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+Task was destroyed but it is pending!
+task: <Task pending name='Task-9144' coro=<Queue.get() running at /usr/local/lib/python3.11/asyncio/queues.py:158> wait_for=<Future finished result=None> cb=[_wait.<locals>._on_completion() at /usr/local/lib/python3.11/asyncio/tasks.py:519]>
+Task was destroyed but it is pending!
+task: <Task pending name='Task-9142' coro=<_WarnIfGeneratorIsNotConsumed.asend() running at /pkg/modal/_utils/async_utils.py:768> wait_for=<Future pending cb=[Task.task_wakeup()]> cb=[Task.task_wakeup()]>
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ [repo]/modal/clean_rerun_rest.py:411 in main           │
+│                                                                              │
+│   410 │   print(f"app_id={app.app_id} started={utc_now()}", flush=True)      │
+│ ❱ 411 │   print(json.dumps(orchestrate.remote(repo_commit, app.app_id)), flu │
+│   412                                                                        │
+│                                                                              │
+│ [box-path]: │
+│ 49 in wrapped                                                                │
+│                                                                              │
+│    48 │   │   await self.hydrate()                                           │
+│ ❱  49 │   │   return await method(self, *args, **kwargs)                     │
+│    50                                                                        │
+│                                                                              │
+│ [box-path] │
+│ py:2106 in remote                                                            │
+│                                                                              │
+│   2105 │   │                                                                 │
+│ ❱ 2106 │   │   return await self._call_function(args, kwargs)                │
+│   2107                                                                       │
+│                                                                              │
+│ [box-path] │
+│ py:2041 in _call_function                                                    │
+│                                                                              │
+│   2040 │   │                                                                 │
+│ ❱ 2041 │   │   return await invocation.run_function()                        │
+│   2042                                                                       │
+│                                                                              │
+│ [box-path] │
+│ py:434 in run_function                                                       │
+│                                                                              │
+│    433 │   │   │   if await_response.output.result.status in TERMINAL_STATUS │
+│ ❱  434 │   │   │   │   return await _process_result(                         │
+│    435 │   │   │   │   │   await_response.output.result, await_response.outp │
+│                                                                              │
+│ [box-path] │
+│ tion_utils.py:597 in _process_result                                         │
+│                                                                              │
+│   596 │   │                                                                  │
+│ ❱ 597 │   │   raise RemoteError(result.exception)                            │
+│   598                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+RemoteError: Function call was cancelled by user or a failure.

@@ -16,7 +16,7 @@ TOKEN_ASSIGNMENT = ("MODAL_TOKEN_ID" + "=", "MODAL_TOKEN_SECRET" + "=")
 _AGENT_NAMES = ("Mich" + "ael", "Je" + "ff", "And" + "rej", "Gr" + "ok")
 AGENT_NAME = re.compile(r"(?i)(?<![A-Za-z])(" + "|".join(_AGENT_NAMES) + r")(?![A-Za-z])")
 INTERPRETABLE = ("interpretable" + " intelligence", "interpretable" + "intelligence")
-TEXT_SUFFIXES = {".py", ".md", ".json", ".yml", ".yaml", ".toml", ".sh", ".txt"}
+TEXT_SUFFIXES = {".py", ".md", ".json", ".yml", ".yaml", ".toml", ".sh", ".txt", ".html", ".log"}
 
 
 def _tracked_text_files():

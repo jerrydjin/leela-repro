@@ -1,0 +1,21 @@
+Running 20 shards with 2 workers
+{"shard_id": 0, "n": 50, "elapsed_sec": 7.889739955999971, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0000.pkl"}
+{"shard_id": 1, "n": 50, "elapsed_sec": 8.18309823200002, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0001.pkl"}
+{"shard_id": 2, "n": 50, "elapsed_sec": 7.443065348000005, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0002.pkl"}
+{"shard_id": 3, "n": 50, "elapsed_sec": 7.6150793949999525, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0003.pkl"}
+{"shard_id": 4, "n": 50, "elapsed_sec": 6.117416317999982, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0004.pkl"}
+{"shard_id": 5, "n": 50, "elapsed_sec": 6.161659135999912, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0005.pkl"}
+{"shard_id": 6, "n": 50, "elapsed_sec": 7.133243867000033, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0006.pkl"}
+{"shard_id": 7, "n": 50, "elapsed_sec": 7.458141884000042, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0007.pkl"}
+{"shard_id": 8, "n": 50, "elapsed_sec": 6.794149387999937, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0008.pkl"}
+{"shard_id": 9, "n": 50, "elapsed_sec": 6.591333017000011, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0009.pkl"}
+{"shard_id": 10, "n": 50, "elapsed_sec": 6.893598157000042, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0010.pkl"}
+{"shard_id": 11, "n": 50, "elapsed_sec": 6.8421685700000126, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0011.pkl"}
+{"shard_id": 12, "n": 50, "elapsed_sec": 5.743831295999939, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0012.pkl"}
+{"shard_id": 13, "n": 50, "elapsed_sec": 6.897182527000041, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0013.pkl"}
+{"shard_id": 14, "n": 50, "elapsed_sec": 5.790518905999988, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0014.pkl"}
+{"shard_id": 15, "n": 50, "elapsed_sec": 6.587209266000059, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0015.pkl"}
+{"shard_id": 16, "n": 50, "elapsed_sec": 6.862848207999946, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0016.pkl"}
+{"shard_id": 17, "n": 50, "elapsed_sec": 7.234813744000007, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0017.pkl"}
+{"shard_id": 18, "n": 50, "elapsed_sec": 6.696907680999971, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0018.pkl"}
+{"shard_id": 19, "n": 50, "elapsed_sec": 6.336574699999915, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0019.pkl"}

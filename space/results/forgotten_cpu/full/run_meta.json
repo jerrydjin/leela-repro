@@ -1,0 +1,12 @@
+{
+  "started_utc": "2026-11-30T09:08:24.114643+00:00",
+  "n_puzzles": 8595,
+  "shard_size": 50,
+  "num_workers": 2,
+  "torch_threads_per_worker": 2,
+  "pending_shards": 172,
+  "mode": "full",
+  "n_full_heldout": 8595,
+  "shard_wall_sec": 600.0066527360001,
+  "finished_utc": "2026-11-30T09:18:24.121520+00:00"
+}

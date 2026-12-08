@@ -1,0 +1,15 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/jerrydjin/main/ap-q9Vj9M65AzaVhdo9BQxwBM
+✓ Created objects.
+├── ✓ Uploaded [repo]/modal/clean_rerun_rest.py
+├── ✓ Created Function fetch_inputs.
+├── ✓ Created Function prepare_b2.
+├── ✓ Created Function orchestrate.
+├── ✓ Created Function Worker.*.
+└── ✓ Created Function run_forgotten.
+app_id=ap-q9Vj9M65AzaVhdo9BQxwBM orchestrator_call=fc-01M94ERQBR5QX75Y37DN3TWCVP
+spawned=2026-12-06T01:16:19.760759+00:00
+[modal-client] 2026-12-06T01:16:29+0000 Timed out waiting for final app logs.
+✓ App completed. View run at 
+https://modal.com/apps/jerrydjin/main/ap-q9Vj9M65AzaVhdo9BQxwBM

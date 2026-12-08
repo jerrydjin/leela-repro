@@ -1,0 +1,102 @@
+START_UTC=2026-11-30T18:03:01Z
+✓ Initialized. View run at 
+https://modal.com/apps/jerrydjin/main/ap-6Ida3gZci9Kuu28GW1srik
+✓ Created objects.
+├── ✓ Uploaded 
+│   [repo]/modal/leela_independent_runs.py
+├── ✓ Created Function job_layer13.
+├── ✓ Created Function job_b2_covariance.
+└── ✓ Created Function job_forgotten_full.
+CUDA is available. Using GPU.
+Added 50 random-direction baseline vectors (seed=42)
+Concepts: ['material_t_mg', 'material_t_eg', 'material_t_ph', 'imbalance_t_mg', 'imbalance_t_eg', 'imbalance_t_ph', 'pawns_t_mg', 'pawns_t_eg', 'pawns_t_ph', 'knights_mine_mg', 'knights_mine_eg', 'knights_mine_ph', 'knights_opponent_mg', 'knights_opponent_eg', 'knights_opponent_ph', 'knights_t_mg', 'knights_t_eg', 'knights_t_ph', 'bishops_mine_mg', 'bishops_mine_eg', 'bishops_mine_ph', 'bishops_opponent_mg', 'bishops_opponent_eg', 'bishops_opponent_ph', 'bishops_t_mg', 'bishops_t_eg', 'bishops_t_ph', 'rooks_mine_mg', 'rooks_mine_eg', 'rooks_mine_ph', 'rooks_opponent_mg', 'rooks_opponent_eg', 'rooks_opponent_ph', 'rooks_t_mg', 'rooks_t_eg', 'rooks_t_ph', 'queens_mine_mg', 'queens_mine_eg', 'queens_mine_ph', 'queens_opponent_mg', 'queens_opponent_eg', 'queens_opponent_ph', 'queens_t_mg', 'queens_t_eg', 'queens_t_ph', 'mobility_mine_mg', 'mobility_mine_eg', 'mobility_mine_ph', 'mobility_opponent_mg', 'mobility_opponent_eg', 'mobility_opponent_ph', 'mobility_t_mg', 'mobility_t_eg', 'mobility_t_ph', 'king_safety_mine_mg', 'king_safety_mine_eg', 'king_safety_mine_ph', 'king_safety_opponent_mg', 'king_safety_opponent_eg', 'king_safety_opponent_ph', 'king_safety_t_mg', 'king_safety_t_eg', 'king_safety_t_ph', 'threats_mine_mg', 'threats_mine_eg', 'threats_mine_ph', 'threats_opponent_mg', 'threats_opponent_eg', 'threats_opponent_ph', 'threats_t_mg', 'threats_t_eg', 'threats_t_ph', 'passed_pawns_mine_mg', 'passed_pawns_mine_eg', 'passed_pawns_mine_ph', 'passed_pawns_opponent_mg', 'passed_pawns_opponent_eg', 'passed_pawns_opponent_ph', 'passed_pawns_t_mg', 'passed_pawns_t_eg', 'passed_pawns_t_ph', 'space_mine_mg', 'space_mine_eg', 'space_mine_ph', 'space_opponent_mg', 'space_opponent_eg', 'space_opponent_ph', 'space_t_mg', 'space_t_eg', 'space_t_ph', 'total_t_mg', 'total_t_eg', 'total_t_ph', 'total_eval', 'random_v0', 'random_v1', 'random_v2', 'random_v3', 'random_v4', 'random_v5', 'random_v6', 'random_v7', 'random_v8', 'random_v9', 'random_v10', 'random_v11', 'random_v12', 'random_v13', 'random_v14', 'random_v15', 'random_v16', 'random_v17', 'random_v18', 'random_v19', 'random_v20', 'random_v21', 'random_v22', 'random_v23', 'random_v24', 'random_v25', 'random_v26', 'random_v27', 'random_v28', 'random_v29', 'random_v30', 'random_v31', 'random_v32', 'random_v33', 'random_v34', 'random_v35', 'random_v36', 'random_v37', 'random_v38', 'random_v39', 'random_v40', 'random_v41', 'random_v42', 'random_v43', 'random_v44', 'random_v45', 'random_v46', 'random_v47', 'random_v48', 'random_v49']
+Layers: [13]
+Strengths: [-1.5, -1.25, -1.0, -0.75, -0.5, -0.25, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5]
+Loading model from /artifacts/lc0-original.onnx...
+Using device: cuda
+Loading concept deltas from /artifacts/results/concept_deltas_raw.pkl...
+  10000 positions
+Computing gradient vectors...
+  gradient: material_t_mg L13 (encoder13/ln2)
+Traceback (most recent call last):
+  File "/opt/upstream/scripts/concept_steering.py", line 487, in <module>
+    main(args)
+  File "/opt/upstream/scripts/concept_steering.py", line 384, in main
+    grad_cache = compute_all_gradients(
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/upstream/scripts/concept_steering.py", line 170, in compute_all_gradients
+    grad_cache[key] = torch.stack(all_batch_grads).mean(dim=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: stack expects a non-empty TensorList
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 987, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 266, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/leela_independent_runs.py", line 124, in job_layer13
+    tail = Path(log_path).read_text()[-8000:]
+           ^^^^
+NameError: name 'Path' is not defined
+Stopping app - uncaught exception raised locally: NameError("name 'Path' is not defined").
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ [repo]/modal/leela_independent_runs.py:268   │
+│ in main                                                                      │
+│                                                                              │
+│   267 │   if job in ("layer13", "all"):                                      │
+│ ❱ 268 │   │   run("layer13", job_layer13)                                    │
+│   269 │   if job in ("b2", "all"):                                           │
+│                                                                              │
+│ [repo]/modal/leela_independent_runs.py:264   │
+│ in run                                                                       │
+│                                                                              │
+│   263 │   │   ledger["estimated_spend_usd"] += est                           │
+│ ❱ 264 │   │   res = fn.remote(*a, **kw)                                      │
+│   265 │   │   ledger["jobs"].append({"job": name, "status": "ok", "est_cost_ │
+│                                                                              │
+│ [box-path]:49 in    │
+│ wrapped                                                                      │
+│                                                                              │
+│    48 │   │   await self.hydrate()                                           │
+│ ❱  49 │   │   return await method(self, *args, **kwargs)                     │
+│    50                                                                        │
+│                                                                              │
+│ [box-path]:2115  │
+│ in remote                                                                    │
+│                                                                              │
+│   2114 │   │                                                                 │
+│ ❱ 2115 │   │   return await self._call_function(args, kwargs)                │
+│   2116                                                                       │
+│                                                                              │
+│ [box-path]:2050  │
+│ in _call_function                                                            │
+│                                                                              │
+│   2049 │   │                                                                 │
+│ ❱ 2050 │   │   return await invocation.run_function()                        │
+│   2051                                                                       │
+│                                                                              │
+│ [box-path]:527   │
+│ in run_function                                                              │
+│                                                                              │
+│    526 │   │   │   # No more retries left.                                   │
+│ ❱  527 │   │   │   return await _process_result(                             │
+│    528 │   │   │   │   await_response.output.result, await_response.output.d │
+│                                                                              │
+│ [box-path] │
+│ ls.py:572 in _process_result                                                 │
+│                                                                              │
+│   571 │   │   │                                                              │
+│ ❱ 572 │   │   │   raise exc_with_hints(exc)                                  │
+│   573                                                                        │
+│                                                                              │
+│     ...Remote call to Modal Function (ta-01M8PT08XNQMF1QZV1Z9HR1HXR)...      │
+│                                                                              │
+│ /root/leela_independent_runs.py:124 in job_layer13                           │
+│                                                                              │
+│ ❱ 124 tail = Path(log_path).read_text()[-8000:]                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+NameError: name 'Path' is not defined

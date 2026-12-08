@@ -22,7 +22,7 @@ jobs:
         run: uv sync --frozen --group ci --python 3.11
 
       - name: Ruff
-        run: uv run ruff check src tests
+        run: uv run ruff check src tests scripts/sync_hub_bundles.py space/run_end_to_end.py
 
       - name: Pyright
         run: uv run pyright

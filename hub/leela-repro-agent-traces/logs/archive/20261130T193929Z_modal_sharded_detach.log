@@ -1,0 +1,78 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/jerrydjin/main/ap-NSh8hjETIpYDzfp5IchNjQ
+✓ Created objects.
+├── ✓ Uploaded 
+│   [repo]/modal/leela_independent_runs.py
+├── ✓ Created Function job_layer13.
+├── ✓ Created Function job_b2_covariance.
+└── ✓ Created Function job_forgotten_full.
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+CUDA is available. Using GPU.
+Added 50 random-direction baseline vectors (seed=42)
+Concepts: ['threats_opponent_ph', 'random_v0', 'random_v1', 'random_v2', 'random_v3', 'random_v4', 'random_v5', 'random_v6', 'random_v7', 'random_v8', 'random_v9', 'random_v10', 'random_v11', 'random_v12', 'random_v13', 'random_v14', 'random_v15', 'random_v16', 'random_v17', 'random_v18', 'random_v19', 'random_v20', 'random_v21', 'random_v22', 'random_v23', 'random_v24', 'random_v25', 'random_v26', 'random_v27', 'random_v28', 'random_v29', 'random_v30', 'random_v31', 'random_v32', 'random_v33', 'random_v34', 'random_v35', 'random_v36', 'random_v37', 'random_v38', 'random_v39', 'random_v40', 'random_v41', 'random_v42', 'random_v43', 'random_v44', 'random_v45', 'random_v46', 'random_v47', 'random_v48', 'random_v49']
+Layers: [13]
+Strengths: [-1.5, -1.25, -1.0, -0.75, -0.5, -0.25, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5]
+Loading model from /artifacts/lc0-original.onnx...
+Using device: cuda
+All gradients and layer norms cached; skipping concept deltas and board sampling
+Computing gradient vectors...
+Gradients: 0 new, 2304 total
+Loading puzzles from /artifacts/data/puzzles.csv...
+  10000 puzzles
+Baseline PV: 88.6%
+[52/612] random_v3 L13 s=-0.75: PV=88.1% net=-43 (0.6/min, ETA=950.9min)
+Stopping app - user stopped from CLI.
+Runner terminated.
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ [repo]/modal/leela_independent_runs.py:294   │
+│ in main                                                                      │
+│                                                                              │
+│   293 │   if job in ("layer13", "all"):                                      │
+│ ❱ 294 │   │   run("layer13", job_layer13)                                    │
+│   295 │   if job in ("b2", "all"):                                           │
+│                                                                              │
+│ [repo]/modal/leela_independent_runs.py:282   │
+│ in run                                                                       │
+│                                                                              │
+│   281 │   │   ledger["estimated_spend_usd"] += est                           │
+│ ❱ 282 │   │   res = fn.remote(*a, **kw)                                      │
+│   283 │   │   failed = isinstance(res, dict) and (                           │
+│                                                                              │
+│ [box-path]:49 in    │
+│ wrapped                                                                      │
+│                                                                              │
+│    48 │   │   await self.hydrate()                                           │
+│ ❱  49 │   │   return await method(self, *args, **kwargs)                     │
+│    50                                                                        │
+│                                                                              │
+│ [box-path]:2115  │
+│ in remote                                                                    │
+│                                                                              │
+│   2114 │   │                                                                 │
+│ ❱ 2115 │   │   return await self._call_function(args, kwargs)                │
+│   2116                                                                       │
+│                                                                              │
+│ [box-path]:2050  │
+│ in _call_function                                                            │
+│                                                                              │
+│   2049 │   │                                                                 │
+│ ❱ 2050 │   │   return await invocation.run_function()                        │
+│   2051                                                                       │
+│                                                                              │
+│ [box-path]:508   │
+│ in run_function                                                              │
+│                                                                              │
+│    507 │   │   │   if await_response.output.result.status in TERMINAL_STATUS │
+│ ❱  508 │   │   │   │   return await _process_result(                         │
+│    509 │   │   │   │   │   await_response.output.result, await_response.outp │
+│                                                                              │
+│ [box-path] │
+│ ls.py:574 in _process_result                                                 │
+│                                                                              │
+│   573 │   │                                                                  │
+│ ❱ 574 │   │   raise RemoteError(result.exception)                            │
+│   575                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+RemoteError

@@ -1,0 +1,10 @@
+{
+  "job": "forgotten",
+  "status": "ok",
+  "recovery_pct": 71.68121000581733,
+  "n_heldout": 8595,
+  "n_unsteered_fail": 8595,
+  "unsteered_pv_pct": 0.0,
+  "steered_pv_pct": 71.68121000581733,
+  "finished_utc": "2026-11-30T21:55:34.855500+00:00"
+}

@@ -1,0 +1,72 @@
+START_UTC=2026-11-30T18:15:12Z
+✓ Initialized. View run at 
+https://modal.com/apps/jerrydjin/main/ap-jDRCmlY4f0rVbZc5wKYwca
+✓ Created objects.
+├── ✓ Uploaded 
+│   [repo]/modal/leela_independent_runs.py
+├── ✓ Created Function job_b2_covariance.
+├── ✓ Created Function job_layer13.
+└── ✓ Created Function job_forgotten_full.
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+CUDA is available. Using GPU.
+Added 50 random-direction baseline vectors (seed=42)
+Concepts: ['threats_opponent_ph', 'random_v0', 'random_v1', 'random_v2', 'random_v3', 'random_v4', 'random_v5', 'random_v6', 'random_v7', 'random_v8', 'random_v9', 'random_v10', 'random_v11', 'random_v12', 'random_v13', 'random_v14', 'random_v15', 'random_v16', 'random_v17', 'random_v18', 'random_v19', 'random_v20', 'random_v21', 'random_v22', 'random_v23', 'random_v24', 'random_v25', 'random_v26', 'random_v27', 'random_v28', 'random_v29', 'random_v30', 'random_v31', 'random_v32', 'random_v33', 'random_v34', 'random_v35', 'random_v36', 'random_v37', 'random_v38', 'random_v39', 'random_v40', 'random_v41', 'random_v42', 'random_v43', 'random_v44', 'random_v45', 'random_v46', 'random_v47', 'random_v48', 'random_v49']
+Layers: [13]
+Strengths: [-1.5, -1.25, -1.0, -0.75, -0.5, -0.25, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5]
+Loading model from /artifacts/lc0-original.onnx...
+Using device: cuda
+All gradients and layer norms cached; skipping concept deltas and board sampling
+Computing gradient vectors...
+Gradients: 0 new, 2304 total
+Loading puzzles from /artifacts/data/puzzles.csv...
+  10000 puzzles
+Baseline PV: 88.6%
+[1/612] threats_opponent_ph L13 s=-1.5: PV=90.8% net=223 (0.6/min, ETA=1033.0min)
+[2/612] threats_opponent_ph L13 s=-1.25: PV=91.3% net=279 (0.6/min, ETA=1035.2min)
+[3/612] threats_opponent_ph L13 s=-1.0: PV=92.0% net=342 (0.6/min, ETA=1033.7min)
+[4/612] threats_opponent_ph L13 s=-0.75: PV=92.3% net=379 (0.6/min, ETA=1031.1min)
+[5/612] threats_opponent_ph L13 s=-0.5: PV=92.5% net=390 (0.6/min, ETA=1029.3min)
+[6/612] threats_opponent_ph L13 s=-0.25: PV=91.8% net=327 (0.6/min, ETA=1027.0min)
+[7/612] threats_opponent_ph L13 s=0.25: PV=83.7% net=-488 (0.6/min, ETA=1017.2min)
+[8/612] threats_opponent_ph L13 s=0.5: PV=62.1% net=-2651 (0.6/min, ETA=998.9min)
+[9/612] threats_opponent_ph L13 s=0.75: PV=38.3% net=-5022 (0.6/min, ETA=977.5min)
+[10/612] threats_opponent_ph L13 s=1.0: PV=45.5% net=-4310 (0.6/min, ETA=960.9min)
+[11/612] threats_opponent_ph L13 s=1.25: PV=54.1% net=-3444 (0.6/min, ETA=950.9min)
+[12/612] threats_opponent_ph L13 s=1.5: PV=58.6% net=-2999 (0.6/min, ETA=942.8min)
+[13/612] random_v0 L13 s=-1.5: PV=87.2% net=-141 (0.6/min, ETA=945.6min)
+[14/612] random_v0 L13 s=-1.25: PV=87.5% net=-106 (0.6/min, ETA=947.9min)
+[15/612] random_v0 L13 s=-1.0: PV=87.9% net=-65 (0.6/min, ETA=949.8min)
+[16/612] random_v0 L13 s=-0.75: PV=88.4% net=-17 (0.6/min, ETA=952.7min)
+[17/612] random_v0 L13 s=-0.5: PV=88.6% net=4 (0.6/min, ETA=954.1min)
+[18/612] random_v0 L13 s=-0.25: PV=88.7% net=11 (0.6/min, ETA=954.8min)
+[19/612] random_v0 L13 s=0.25: PV=88.4% net=-14 (0.6/min, ETA=954.4min)
+[20/612] random_v0 L13 s=0.5: PV=88.2% net=-31 (0.6/min, ETA=955.3min)
+[21/612] random_v0 L13 s=0.75: PV=88.1% net=-44 (0.6/min, ETA=955.2min)
+[22/612] random_v0 L13 s=1.0: PV=88.1% net=-43 (0.6/min, ETA=955.4min)
+[23/612] random_v0 L13 s=1.25: PV=88.1% net=-47 (0.6/min, ETA=955.4min)
+[24/612] random_v0 L13 s=1.5: PV=87.7% net=-83 (0.6/min, ETA=955.0min)
+[25/612] random_v1 L13 s=-1.5: PV=87.3% net=-125 (0.6/min, ETA=954.4min)
+[26/612] random_v1 L13 s=-1.25: PV=87.8% net=-71 (0.6/min, ETA=953.9min)
+[27/612] random_v1 L13 s=-1.0: PV=88.2% net=-39 (0.6/min, ETA=953.2min)
+[28/612] random_v1 L13 s=-0.75: PV=88.3% net=-22 (0.6/min, ETA=952.4min)
+[29/612] random_v1 L13 s=-0.5: PV=88.5% net=-9 (0.6/min, ETA=951.2min)
+[30/612] random_v1 L13 s=-0.25: PV=88.6% net=3 (0.6/min, ETA=950.1min)
+[31/612] random_v1 L13 s=0.25: PV=88.3% net=-26 (0.6/min, ETA=949.1min)
+[32/612] random_v1 L13 s=0.5: PV=87.7% net=-82 (0.6/min, ETA=948.0min)
+[33/612] random_v1 L13 s=0.75: PV=87.4% net=-116 (0.6/min, ETA=946.7min)
+[34/612] random_v1 L13 s=1.0: PV=86.5% net=-205 (0.6/min, ETA=945.4min)
+[35/612] random_v1 L13 s=1.25: PV=85.2% net=-331 (0.6/min, ETA=943.9min)
+[36/612] random_v1 L13 s=1.5: PV=83.8% net=-474 (0.6/min, ETA=941.7min)
+[37/612] random_v2 L13 s=-1.5: PV=88.7% net=14 (0.6/min, ETA=940.7min)
+[38/612] random_v2 L13 s=-1.25: PV=89.0% net=44 (0.6/min, ETA=939.1min)
+[39/612] random_v2 L13 s=-1.0: PV=89.1% net=51 (0.6/min, ETA=937.9min)
+[40/612] random_v2 L13 s=-0.75: PV=88.7% net=18 (0.6/min, ETA=936.3min)
+[41/612] random_v2 L13 s=-0.5: PV=88.6% net=6 (0.6/min, ETA=934.8min)
+[42/612] random_v2 L13 s=-0.25: PV=88.6% net=8 (0.6/min, ETA=933.2min)
+[43/612] random_v2 L13 s=0.25: PV=88.5% net=-4 (0.6/min, ETA=931.7min)
+[44/612] random_v2 L13 s=0.5: PV=88.2% net=-37 (0.6/min, ETA=929.8min)
+[45/612] random_v2 L13 s=0.75: PV=87.7% net=-83 (0.6/min, ETA=928.0min)
+[46/612] random_v2 L13 s=1.0: PV=87.2% net=-134 (0.6/min, ETA=926.3min)
+[47/612] random_v2 L13 s=1.25: PV=86.6% net=-192 (0.6/min, ETA=924.5min)
+[48/612] random_v2 L13 s=1.5: PV=85.7% net=-285 (0.6/min, ETA=922.4min)

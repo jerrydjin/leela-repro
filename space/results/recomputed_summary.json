@@ -1,0 +1,114 @@
+{
+  "computed_utc": "2026-12-08T11:24:01.348377+00:00",
+  "note": "GPU stages (Lc0 inference on Modal) are not rerun here; this recomputes the statistics from the stored per-puzzle outcomes.",
+  "traces": [
+    "20261206T000911Z_clean_modal_rerun_m_b0.json",
+    "20261206T011622Z_clean_modal_rerun_b1_b2_forgotten.json"
+  ],
+  "recorded_summaries": [
+    "20261206T000911Z_summary.json",
+    "20261206T011622Z_summary.json"
+  ],
+  "paper": {
+    "B0_pct": 88.6,
+    "M_heldout_mean_pct": 92.43,
+    "M_heldout_sd_pct": 0.25,
+    "B1_random_note": "~89%",
+    "B2_note": "not in paper (ours)",
+    "forgotten_recovery_pct": 71.7
+  },
+  "recorded": {
+    "B0_pct": 88.56,
+    "B0_bootstrap_95ci_pct": [
+      87.91,
+      89.18025
+    ],
+    "M_heldout_mean_pct": 92.42519999999999,
+    "M_heldout_sd_pct": 0.24530354491064474,
+    "M_most_selected_strength": -0.5,
+    "M_full_at_most_selected_pct": 92.46,
+    "M_full_bootstrap_95ci_pct": [
+      91.93,
+      92.97025
+    ],
+    "B1_mean_pct": 88.96511999999998,
+    "B1_ci_95_across_vectors_pct": [
+      88.79769052108549,
+      89.13254947891448
+    ],
+    "B2_mean_pct": 88.4552,
+    "B2_ci_95_across_vectors_pct": [
+      88.06536006058484,
+      88.84503993941517
+    ],
+    "forgotten_recovery_pct": 71.68121000581733,
+    "forgotten_bootstrap_95ci_pct": [
+      70.7847585805701,
+      72.56544502617801
+    ]
+  },
+  "recomputed": {
+    "B0_pct": 88.56,
+    "B0_bootstrap_95ci_pct": [
+      87.91,
+      89.18025
+    ],
+    "M_heldout_mean_pct": 92.42519999999999,
+    "M_heldout_sd_pct": 0.24530354491064474,
+    "M_most_selected_strength": -0.5,
+    "M_full_at_most_selected_pct": 92.46,
+    "M_full_bootstrap_95ci_pct": [
+      91.93,
+      92.97025
+    ],
+    "B1_mean_pct": 88.96511999999998,
+    "B1_ci_95_across_vectors_pct": [
+      88.79769052108549,
+      89.13254947891448
+    ],
+    "B2_mean_pct": 88.4552,
+    "B2_ci_95_across_vectors_pct": [
+      88.06536006058484,
+      88.84503993941517
+    ],
+    "forgotten_n_heldout": 8595,
+    "forgotten_n_unsteered_fail": 8595,
+    "forgotten_recovery_pct": 71.68121000581733,
+    "forgotten_bootstrap_95ci_pct": [
+      70.7847585805701,
+      72.56544502617801
+    ]
+  },
+  "verdicts": {
+    "M_minus_B1": 3.460080000000005,
+    "M_minus_B2": 3.9699999999999847,
+    "M_CI_overlaps_B1": false,
+    "M_CI_overlaps_B2": false,
+    "falsified-as-stated": false,
+    "claim-holds": true
+  },
+  "tolerance": 1e-09,
+  "abs_diffs": {
+    "B0_pct": 0.0,
+    "M_heldout_mean_pct": 0.0,
+    "M_heldout_sd_pct": 0.0,
+    "M_most_selected_strength": 0.0,
+    "M_full_at_most_selected_pct": 0.0,
+    "B1_mean_pct": 0.0,
+    "B2_mean_pct": 0.0,
+    "forgotten_recovery_pct": 0.0,
+    "M_minus_B1": 0.0,
+    "M_minus_B2": 0.0,
+    "B0_bootstrap_95ci_pct[0]": 0.0,
+    "B0_bootstrap_95ci_pct[1]": 0.0,
+    "M_full_bootstrap_95ci_pct[0]": 0.0,
+    "M_full_bootstrap_95ci_pct[1]": 0.0,
+    "B1_ci_95_across_vectors_pct[0]": 0.0,
+    "B1_ci_95_across_vectors_pct[1]": 0.0,
+    "B2_ci_95_across_vectors_pct[0]": 0.0,
+    "B2_ci_95_across_vectors_pct[1]": 0.0,
+    "forgotten_bootstrap_95ci_pct[0]": 0.0,
+    "forgotten_bootstrap_95ci_pct[1]": 0.0
+  },
+  "matches_recorded": true
+}

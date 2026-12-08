@@ -4,21 +4,43 @@ emoji: ♟
 colorFrom: gray
 colorTo: blue
 sdk: static
+app_file: index.html
 pinned: false
 license: gpl-3.0
 ---
 
 # Leela layer-13 steering reproduction
 
-**Build category:** Open artifact.
+This Space reproduces one claim family from arXiv [2508.21380](https://arxiv.org/abs/2508.21380) (hackathon claim row 32): opponent-threat steering after layer 13 on Lc0 T82 (Fig. 6 right, §3.3, App. O).
+It is inference on the authors' released steering vectors (`gradient_vectors.pkl`, `layer_mean_norms.pkl`) plus re-sampled layer-13 activation-covariance directions (B2); it is not a retraining, concept gradients were not recomputed from CCRL, and B3 was not run.
+Clean Modal T4 reruns from fresh Figshare inputs give B0 **88.56%**, M **92.425 ± 0.245%**, B1 **88.965%**, B2 **88.455%**, and forgotten-puzzle recovery **71.68%** of 8,595 puzzles, meeting the pre-registered Reproduced and Claim holds lines.
+
+**Build category:** Open artifact. The GPU inference runs executed on Modal (workspace `jerrydjin`, T4 GPUs; earlier ledger records a $60 cap; clean reruns ran in apps `ap-in0qQopWPIiwtTK1qGthu4` and `ap-q9Vj9M65AzaVhdo9BQxwBM`).
 
 **Dataset license:** GPL-3.0. Logs, traces, and results from this reproduction are GPL-3.0, the same license as the harness and upstream `hartigel/leela-logit-lens` (GPLv3). The authors' Figshare deposit stays CC BY 4.0.
 
-**Paper:** arXiv [2508.21380](https://arxiv.org/abs/2508.21380), hackathon claim row 32. One claim family: opponent-threat steering after layer 13 (Fig. 6 right, §3.3, App. O).
+## What is in this Space
 
-This is inference on the authors' released steering vectors. It is not a retraining of the method, and the concept gradients were not recomputed from CCRL.
+| Required item | Path in this Space | Notes |
+| --- | --- | --- |
+| **Code** (one end-to-end script) | `run_end_to_end.py`, `leela_repro/`, `scripts/`, `modal/` | Single CPU command (`python run_end_to_end.py`) recomputes B0, M, B1, B2, and forgotten statistics from bundled traces; `modal/` holds the reference GPU scripts that produced the traces. Source repo: [jerrydjin/leela-repro](https://github.com/jerrydjin/leela-repro). |
+| **Environment** (pinned) | `requirements.txt` | Exact Python 3.11 `==` pins exported from `uv.lock` for `run_end_to_end.py` (CPU-only). Full repo also includes `pyproject.toml`, `uv.lock`, and `environment.yml`. |
+| **Results** (paper's number vs ours) | `results/RESULTS_TABLE.md`, `results/clean_rerun/`, `results/modal_independent/`, `results/forgotten_cpu/` | Clean Modal rerun summaries (`20261206T000911Z_summary.json`, `20261206T011622Z_summary.json`), earlier Modal table (`results_table.json`), and CPU forgotten summaries (`forgotten_full_latest.json`, `forgotten_subset_latest.json`). |
+| **Logs** (incl. failed runs) | `logs/`, `logs/archive/` | Includes `logs/20261130_modal_auth_blocked.json`, `logs/forgotten_full_8595.log`, and 30 archived logs in `logs/archive/` (including the libGL smoke failure, the interrupted first launch of the B1/B2/forgotten rerun, and earlier failed/aborted runs). |
+| **Verdict + short reason** | [Verdict](#verdict), `PREREGISTRATION.md` | Pre-registered verdict criteria and assessment below. |
+| **Agent trace** (link to a Hub dataset) | [Agent trace](#agent-trace), `traces/` | Hub dataset URL: `https://huggingface.co/datasets/jerrydjin/leela-repro-agent-traces` (staged in this repository under `hub/leela-repro-agent-traces/`, NOT YET PUBLISHED). Bundled per-run JSON traces are in `traces/`. |
 
-**Code:** [jerrydjin/leela-repro](https://github.com/jerrydjin/leela-repro). End-to-end CPU entry: `scripts/run_end_to_end.py`. Modal entry: `modal/leela_independent_runs.py`. Environment: `pyproject.toml`, `uv.lock`, `environment.yml`.
+## Results
+
+All recorded numbers below come from `results/clean_rerun/20261206T000911Z_summary.json`, `results/clean_rerun/20261206T011622Z_summary.json`, and `results/RESULTS_TABLE.md`. Run `python run_end_to_end.py` inside this Space directory to recompute them on CPU from `traces/`.
+
+| Claim component | Paper | Recorded (ours) | 95% CI | How it was produced | Verdict note |
+| --- | ---: | ---: | --- | --- | --- |
+| B0 unsteered solve (10k) | 88.6% | **88.56%** | **[87.91, 89.18]** | Clean Modal rerun 2026-12-06: `88.56`. Same as the 09:02 trace and the earlier pickle | Within ±0.5 of 88.6 |
+| M opponent threats L13 held-out | 92.43 ± 0.25% | **92.425 ± 0.245%** | Bootstrap at selected s=−0.5: **92.46% [91.93, 92.97]** | Clean Modal rerun 2026-12-06: `92.42519999999999` ± `0.24530354491064474`. Equal to the authors' notebook value | Mean of 200 half-splits; sd across splits |
+| B1 50 isotropic randoms L13 | ~89% | **88.965%** | **[88.80, 89.13]** (across 50 vectors) | Clean Modal rerun 2026-12-06: `88.96511999999998`. The 09:02 sweep trace has `88.96487` (4 puzzle flips, see below) | Mean of 50 held-out cell means |
+| B2 50 covariance randoms L13 | — | **88.455%** | **[88.07, 88.85]** (across 50 vectors) | Clean Modal rerun 2026-12-06: `88.4552`, 50 of 50 configs, directions re-sampled in the run | Fixed α = −0.5 × layer mean norm (not 12-strength CV) |
+| Forgotten α=−0.5 (8,595 held-out) | 71.7% | **71.68%** | **[70.78, 72.57]** | Clean Modal rerun 2026-12-06: `71.68121000581733`. Matches the notebook's 71.681210 | ≥60% |
 
 ## Verdict
 
@@ -30,6 +52,8 @@ This is inference on the authors' released steering vectors. It is not a retrain
 | Claim holds | **Yes** — M beats B1 and B2 by 3.46 pp and 3.97 pp with separated 95% CIs; forgotten 71.68% ≥ 60%. M, B0, B1, B2, and forgotten all come from clean Modal reruns on fresh Figshare inputs. Scope: inference on the authors' released vectors, B3 not run |
 | Falsified-as-stated | **No** |
 | Inconclusive | **No** |
+
+## Provenance and clean Modal reruns
 
 The headline M = 92.425% equals the authors' notebook value, and a clean Modal rerun reproduces it. `traces/20261130T090257Z_verify_sweep.json` at `2026-11-30T09:02:57Z` stores `92.42519999999999` and sd `0.24530354491064474` from `analyze_released_sweep` on the authors' `sweep.pkl.gz` (200 half-splits, seed 0). `paper_numbers.ipynb` prints that mean as `computed 92.4252`. The Modal apps for B0 and M started at 18:05 and 18:15 UTC, after that trace. `results_table.json` stores the same M floats. The final ledger's layer-13 job shows `ran_ok` 0, because those M and B0 pickles were salvaged.
 
@@ -49,24 +73,20 @@ The earlier identity check, `verify_m_b0.json`, compared a fresh T4 call with th
 
 | Role | App ID | Log record |
 | --- | --- | --- |
-| B0 | `ap-BQ74FY1OyJosYh2np8IcnU` | `docs/PROVENANCE_M_B0.md`, `results/modal_independent/provenance_m_b0.json` (started 18:05 UTC; `Baseline PV: 88.6%`) |
+| B0 | `ap-BQ74FY1OyJosYh2np8IcnU` | `docs/PROVENANCE_M_B0.md` (in repo), `results/modal_independent/provenance_m_b0.json` (started 18:05 UTC; `Baseline PV: 88.6%`) |
 | M | `ap-jDRCmlY4f0rVbZc5wKYwca` | same files (started 18:15 UTC; `[1/612]` through `[12/612]` for `threats_opponent_ph`) |
 | Clean rerun, B1, B2, forgotten | `ap-q9Vj9M65AzaVhdo9BQxwBM` | `traces/20261206T011622Z_clean_modal_rerun_b1_b2_forgotten.json`, `results/clean_rerun/20261206T011622Z_summary.json` (2026-12-06, 01:16 to 03:07 UTC) |
 | Clean rerun, B0 and 12 M strengths | `ap-in0qQopWPIiwtTK1qGthu4` | `traces/20261206T000911Z_clean_modal_rerun_m_b0.json`, `results/clean_rerun/20261206T000911Z_summary.json` (2026-12-06, 00:09:13 to 00:13:31 UTC) |
 
-Those log lines are one-decimal full-set rates (`88.6%`, `92.5%`). They are not the 200-split mean 92.4252, which is already in the 09:02 trace. Full Modal logs are not in the repository. Read them with `modal app logs ap-BQ74FY1OyJosYh2np8IcnU` and `modal app logs ap-jDRCmlY4f0rVbZc5wKYwca`.
+Those log lines are one-decimal full-set rates (`88.6%`, `92.5%`). They are not the 200-split mean 92.4252, which is already in the 09:02 trace. Full Modal app logs for the earlier B0 and M runs are not in the repository (the Modal CLI launch logs are in `logs/archive/`). Read the app logs with `modal app logs ap-BQ74FY1OyJosYh2np8IcnU` and `modal app logs ap-jDRCmlY4f0rVbZc5wKYwca`.
 
 This repository does not report a dollar cost or a total wall-clock for the earlier sharded run. The ledger (`results/modal_independent/ledger_summary.json`) records a $60 cap and an orchestrator window of 2026-11-30T21:40:40Z to 2026-11-30T21:55:41Z.
 
-## Where the submission pieces are
+## Agent trace
 
-| Piece | Path |
-| --- | --- |
-| Results | `results/RESULTS_TABLE.md`, `results/modal_independent/results_table.json` |
-| Logs | `logs/` |
-| Agent traces | `traces/` (`docs/TRACE_LAYOUT.md`) |
-| Provenance | `docs/PROVENANCE_M_B0.md` |
-| Clean rerun traces | `traces/20261206T000911Z_clean_modal_rerun_m_b0.json`, `traces/20261206T011622Z_clean_modal_rerun_b1_b2_forgotten.json` |
+Hub dataset: [jerrydjin/leela-repro-agent-traces](https://huggingface.co/datasets/jerrydjin/leela-repro-agent-traces) — **staged in this repository under `hub/leela-repro-agent-traces/`, NOT YET PUBLISHED**.
+
+That dataset bundles the run-level JSON traces (with per-puzzle outcomes), command logs (including failed, interrupted, and blocked runs), results summaries, pre-registration (`PREREGISTRATION.md`), redacted build-agent task brief (`brief/agent_task_brief_redacted.md`), and a SHA-256 `MANIFEST.json`. It does not contain full AI agent chat transcripts.
 
 ## Author's note
 

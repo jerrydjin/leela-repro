@@ -1,0 +1,4 @@
+{
+  "note": "smoke failed ImportError libGL.so.1; image will be rebuilt with libgl1",
+  "redaction": "The original file also held a Modal workspace billing snapshot that lists unrelated apps; it is withheld from this public copy."
+}

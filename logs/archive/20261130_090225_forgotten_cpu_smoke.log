@@ -1,0 +1,12 @@
+[transformers] Disabling PyTorch because PyTorch >= 2.6 is required but found 2.4.1+cpu
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+No CUDA GPU detected. Using CPU.
+Using device: cpu
+{
+  "n_heldout_forgotten": 4,
+  "n_shared_removed": 8644,
+  "recovery_pct": 75.0,
+  "paper_recovery_pct": 71.7,
+  "device": "cpu",
+  "max_puzzles": 4
+}
