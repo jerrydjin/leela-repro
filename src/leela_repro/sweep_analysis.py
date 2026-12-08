@@ -157,7 +157,7 @@ def analyze_released_sweep(
         "artifact_check": {
             "label": "artifact_consistency_check",
             "provisional_pre_registered_verdict_if_treated_as_rerun": _provisional_verdict,
-            "note": "Re-analysis of author Figshare sweep.pkl.gz; independent ONNX rerun required for reproduction.",
+            "note": "Re-analysis of author Figshare sweep.pkl.gz; clean ONNX rerun required for reproduction.",
         },
         "notes": notes,
     }

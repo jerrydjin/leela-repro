@@ -1,6 +1,6 @@
 # Results table (paper vs ours)
 
-Headline numbers are the recorded aggregates in `results/modal_independent/results_table.json`. Held-out protocol: upstream `heldout()` (200 half-splits, seed=0, settings in `combine_sweep` **file-name order** for tie-breaks), 1000-resample bootstrap 95% CIs over puzzles (seed=1), and a t-interval across the 50 B1/B2 vectors. The M held-out mean and sd equal the authors' notebook values, already present in the 09:02 sweep trace. A clean Modal rerun on 2026-12-06 (`ap-in0qQopWPIiwtTK1qGthu4`, `traces/20261206T000911Z_clean_modal_rerun_m_b0.json`) recomputed B0 and all 12 M strengths from fresh Figshare inputs and gave the same values. This table is inference on the authors' released vectors, not a retraining. The README verdict states the provenance in full.
+Headline numbers are the recorded aggregates in `results/modal_independent/results_table.json`. Held-out protocol: upstream `heldout()` (200 half-splits, seed=0, settings in `combine_sweep` **file-name order** for tie-breaks), 1000-resample bootstrap 95% CIs over puzzles (seed=1), and a t-interval across the 50 B1/B2 vectors. The M held-out mean and sd equal the authors' notebook values, already present in the 09:02 sweep trace. A clean Modal rerun on 2026-12-06 (`ap-in0qQopWPIiwtTK1qGthu4`, `traces/20261206T000911Z_clean_modal_rerun_m_b0.json`) recomputed B0 and all 12 M strengths from fresh Figshare inputs and gave the same values as these recorded aggregates. A second clean Modal rerun on 2026-12-06 (`ap-q9Vj9M65AzaVhdo9BQxwBM`, `traces/20261206T011622Z_clean_modal_rerun_b1_b2_forgotten.json`) recomputed B1, B2, and the forgotten set from fresh Figshare inputs and gave the same values. This table is inference on the authors' released vectors, not a retraining. The README verdict states the provenance in full.
 
 | Claim component | Paper | Recorded | 95% CI | How it was produced | Verdict note |
 | --- | ---: | ---: | --- | --- | --- |
@@ -31,7 +31,7 @@ M = 92.425% (`92.42519999999999`) is the mean of 200 half-splits. It is the same
 
 The final ledger's layer-13 job shows `ran_ok` 0 (`results/modal_independent/ledger_summary.json`). Producing apps: B0 `ap-BQ74FY1OyJosYh2np8IcnU`, M `ap-jDRCmlY4f0rVbZc5wKYwca`. Log excerpts are in `docs/PROVENANCE_M_B0.md`. Full logs are not in the repo; read them with `modal app logs <app-id>`.
 
-No file records a dollar cost or a wall-clock of about 2 hours. The ledger records a $60 cap and an orchestrator window from 2026-11-30T21:40:40Z to 2026-11-30T21:55:41Z. The figures $13.95 metered, $0.00 billed, about 2 hours, and about 15.5 hours sequential are unsourced. Modal's billing report, read on 2026-12-06, shows $13.91 metered for apps named `leela-independent-repro-jerrydjin`, $0.28 for the B0/M clean rerun app `ap-in0qQopWPIiwtTK1qGthu4`, and $11.01 for the B1/B2/forgotten clean rerun app `ap-q9Vj9M65AzaVhdo9BQxwBM`. A first launch of that rerun (`ap-5QNYdDTaYcvGxKynAkPn5V`, $3.68) was interrupted and none of its outputs are used.
+This repository does not report a dollar cost or a total wall-clock for the earlier sharded run. The ledger (`results/modal_independent/ledger_summary.json`) records a $60 cap and an orchestrator window of 2026-11-30T21:40:40Z to 2026-11-30T21:55:41Z.
 
 ### Modal (workspace `jerrydjin`, cap **$60**)
 

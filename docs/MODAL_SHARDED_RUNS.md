@@ -1,4 +1,4 @@
-# Modal sharded independent rerun
+# Modal sharded rerun
 
 Workspace `jerrydjin`. GPU: T4 ($0.59/h, the rate constant in `modal/leela_independent_runs.py`). Spend cap: **$60** (count `leela-*` apps only). Leave every app and volume outside this reproduction alone. The $0.59/h figure is a rate, not a measured bill. No file in this repo records a dollar total.
 

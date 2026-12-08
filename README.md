@@ -75,7 +75,7 @@ A later T4 check, `ap-dXzD1Qc0AkXRZWFqDcjOgu`, is the two-config comparison in `
 
 ### Modal cost and wall time
 
-No file in this repository records a dollar cost or a wall-clock of about 2 hours for the earlier run. `results/modal_independent/ledger_summary.json` records a $60 cap and an orchestrator window from 2026-11-30T21:40:40Z to 2026-11-30T21:55:41Z. The figures $13.95 metered, $0.00 billed, about 2 hours, and about 15.5 hours sequential are unsourced. Modal's billing report, read on 2026-12-06, shows $13.91 metered for apps named `leela-independent-repro-jerrydjin`, $0.28 for the B0/M clean rerun app `ap-in0qQopWPIiwtTK1qGthu4`, and $11.01 for the B1/B2/forgotten clean rerun app `ap-q9Vj9M65AzaVhdo9BQxwBM`. A first launch of that rerun (`ap-5QNYdDTaYcvGxKynAkPn5V`, $3.68) was interrupted at about 150 of 650 configs and none of its outputs are used.
+This repository does not report a dollar cost or a total wall-clock for the earlier sharded run. The ledger (`results/modal_independent/ledger_summary.json`) records a $60 cap and an orchestrator window of 2026-11-30T21:40:40Z to 2026-11-30T21:55:41Z.
 
 ## Re-run on Modal
 
@@ -132,7 +132,7 @@ modal run modal/clean_rerun_m_b0.py --repo-commit $(git rev-parse HEAD) --out tr
 python scripts/aggregate_clean_rerun.py traces/<run>.json --out results/clean_rerun/<run>_summary.json --authors-sweep results/steering/sweep.pkl.gz
 ```
 
-6. **Modal independent rerun** — same commands as above:
+6. **Modal sharded rerun** — same commands as above:
 
 ```bash
 modal run --detach modal/leela_independent_runs.py::main --job all --include-forgotten

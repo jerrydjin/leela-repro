@@ -72,7 +72,7 @@ try:
     def main() -> None:
         print("Blocked until Jerry claims hackathon $100 Modal credit.")
         print("Then: modal run modal/layer13_repro.py")
-        print("Use for independent layer-13 rerun (not artifact sweep check).")
+        print("Use for layer-13 rerun (not artifact sweep check).")
 except ImportError:
     app = None  # type: ignore
 
