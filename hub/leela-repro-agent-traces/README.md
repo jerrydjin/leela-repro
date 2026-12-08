@@ -17,7 +17,7 @@ License: **GPL-3.0** (matching `LICENSE` and upstream `hartigel/leela-logit-lens
 
 ## What is NOT included
 
-- **This is NOT a full transcript of the AI agent chat sessions.** The agent sessions' own chat transcripts for the Leela work are not part of this bundle (the build agent's session transcript was not retained in this repository).
+- **The Leela agent session transcript could not be recovered.** No transcript of the AI agent sessions that did the Leela work is available, so this dataset has no agent chat log. It stays run-level evidence: the per-run JSON traces, command logs, results summaries, pre-registration and the redacted task brief listed below.
 - **What IS included:** the run-level evidence the agents produced — per-run JSON traces with per-puzzle outcomes (`traces/`), command logs including failed, interrupted, and blocked runs (`logs/`), aggregate summaries (`results/`), the pre-registration (`PREREGISTRATION.md`), and the redacted task brief given to the build agent (`brief/agent_task_brief_redacted.md`).
 - **Redacted task brief:** 3 lines of `brief/agent_task_brief_redacted.md` — specifically **lines 60, 61, and 62** — are redacted because they named unrelated projects and people (replaced with `[line 60/61/62 redacted: internal coordination text naming other projects or people]`). Nothing else about how the agents were prompted is documented beyond what that file shows.
 - **Modal workspace billing exports are withheld** because they list unrelated apps (also noted inside `logs/archive/20261130_modal_smoke1_libgl_fail.json`).

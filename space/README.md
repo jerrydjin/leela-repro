@@ -86,7 +86,7 @@ This repository does not report a dollar cost or a total wall-clock for the earl
 
 Hub dataset: [jerrydjin/leela-repro-agent-traces](https://huggingface.co/datasets/jerrydjin/leela-repro-agent-traces) — **staged in this repository under `hub/leela-repro-agent-traces/`, NOT YET PUBLISHED**.
 
-That dataset bundles the run-level JSON traces (with per-puzzle outcomes), command logs (including failed, interrupted, and blocked runs), results summaries, pre-registration (`PREREGISTRATION.md`), redacted build-agent task brief (`brief/agent_task_brief_redacted.md`), and a SHA-256 `MANIFEST.json`. It does not contain full AI agent chat transcripts.
+That dataset bundles the run-level JSON traces (with per-puzzle outcomes), command logs (including failed, interrupted, and blocked runs), results summaries, pre-registration (`PREREGISTRATION.md`), redacted build-agent task brief (`brief/agent_task_brief_redacted.md`), and a SHA-256 `MANIFEST.json`. It does not contain an agent session transcript: the Leela agent session transcript could not be recovered, so the dataset is run-level evidence only.
 
 ## Author's note
 

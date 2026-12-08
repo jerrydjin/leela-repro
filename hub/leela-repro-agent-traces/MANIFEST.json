@@ -1,7 +1,7 @@
 {
   "bundle": "leela-repro-agent-traces",
   "file_count": 56,
-  "total_bytes": 1661396,
+  "total_bytes": 1661492,
   "files": [
     {
       "path": "PREREGISTRATION.md",
@@ -10,8 +10,8 @@
     },
     {
       "path": "README.md",
-      "size": 8960,
-      "sha256": "6290e722d05c09f1961adef7fde4469dc89feee74c199d3f3016d8332d6f33a4"
+      "size": 9056,
+      "sha256": "4065a4f6ad403feb17967e45569611d1b4af143286c8e8f36eba67a1780e1c57"
     },
     {
       "path": "brief/agent_task_brief_redacted.md",
