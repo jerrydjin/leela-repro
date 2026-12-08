@@ -28,7 +28,7 @@ Clean Modal T4 reruns from fresh Figshare inputs give B0 **88.56%**, M **92.425 
 | **Results** (paper's number vs ours) | `results/RESULTS_TABLE.md`, `results/clean_rerun/`, `results/modal_independent/`, `results/forgotten_cpu/` | Clean Modal rerun summaries (`20261206T000911Z_summary.json`, `20261206T011622Z_summary.json`), earlier Modal table (`results_table.json`), and CPU forgotten summaries (`forgotten_full_latest.json`, `forgotten_subset_latest.json`). |
 | **Logs** (incl. failed runs) | `logs/`, `logs/archive/` | Includes `logs/20261130_modal_auth_blocked.json`, `logs/forgotten_full_8595.log`, and 30 archived logs in `logs/archive/` (including the libGL smoke failure, the interrupted first launch of the B1/B2/forgotten rerun, and earlier failed/aborted runs). |
 | **Verdict + short reason** | [Verdict](#verdict), `PREREGISTRATION.md` | Pre-registered verdict criteria and assessment below. |
-| **Agent trace** (link to a Hub dataset) | [Agent trace](#agent-trace), `traces/` | Hub dataset URL: `https://huggingface.co/datasets/jerrydjin/leela-repro-agent-traces` (staged in this repository under `hub/leela-repro-agent-traces/`, NOT YET PUBLISHED). Bundled per-run JSON traces are in `traces/`. |
+| **Agent trace** (link to a Hub dataset) | [Agent trace](#agent-trace), `traces/` | Published at [jerrydjin/leela-repro-agent-traces](https://huggingface.co/datasets/jerrydjin/leela-repro-agent-traces) (same files in this GitHub repo under `hub/leela-repro-agent-traces/`). Bundled per-run JSON traces are in `traces/`. |
 
 ## Results
 
@@ -84,7 +84,7 @@ This repository does not report a dollar cost or a total wall-clock for the earl
 
 ## Agent trace
 
-Hub dataset: [jerrydjin/leela-repro-agent-traces](https://huggingface.co/datasets/jerrydjin/leela-repro-agent-traces) — **staged in this repository under `hub/leela-repro-agent-traces/`, NOT YET PUBLISHED**.
+Hub dataset: published at [jerrydjin/leela-repro-agent-traces](https://huggingface.co/datasets/jerrydjin/leela-repro-agent-traces) (the same files are in this GitHub repo under `hub/leela-repro-agent-traces/`).
 
 That dataset bundles the run-level JSON traces (with per-puzzle outcomes), command logs (including failed, interrupted, and blocked runs), results summaries, pre-registration (`PREREGISTRATION.md`), redacted build-agent task brief (`brief/agent_task_brief_redacted.md`), and a SHA-256 `MANIFEST.json`. It does not contain an agent session transcript: the Leela agent session transcript could not be recovered, so the dataset is run-level evidence only.
 

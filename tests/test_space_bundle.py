@@ -108,7 +108,8 @@ def test_space_readme_has_required_sections_and_no_banned_strings() -> None:
     assert "## Results" in text
     assert "## Verdict" in text
     assert "## Agent trace" in text
-    assert "NOT YET PUBLISHED" in text
+    assert "NOT YET PUBLISHED" not in text
+    assert "https://huggingface.co/datasets/jerrydjin/leela-repro-agent-traces" in text
     assert "unsourced" not in text.casefold()
     assert "13.95" not in text
 
