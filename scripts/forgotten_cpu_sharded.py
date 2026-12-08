@@ -2,7 +2,7 @@
 """
 Sharded CPU forgotten-set eval @ alpha=-0.5 (paper App. O).
 
-Independent ONNX rerun (not the author sweep table). Shards checkpoint to
+Clean ONNX rerun (not the author sweep table). Shards checkpoint to
 results/forgotten_cpu/<run_name>/shard_<id>.pkl.
 
 Recovery metric (paper): 100 * steered[~unsteered].mean()

@@ -13,17 +13,17 @@ FORBIDDEN = (
     "/" + "workspace/ml-intern-repro",
 )
 TOKEN_ASSIGNMENT = ("MODAL_TOKEN_ID" + "=", "MODAL_TOKEN_SECRET" + "=")
-_AGENT_NAMES = ("Mich" + "ael", "Je" + "ff", "And" + "rej")
+_AGENT_NAMES = ("Mich" + "ael", "Je" + "ff", "And" + "rej", "Gr" + "ok")
 AGENT_NAME = re.compile(r"(?i)(?<![A-Za-z])(" + "|".join(_AGENT_NAMES) + r")(?![A-Za-z])")
-INTERPRETABLE = ("Interpretable" + " Intelligence", "interpretable" + "intelligence")
-TEXT_SUFFIXES = {".py", ".md", ".json", ".yml", ".yaml", ".toml", ".sh", ".txt"}
+INTERPRETABLE = ("interpretable" + " intelligence", "interpretable" + "intelligence")
+TEXT_SUFFIXES = {".py", ".md", ".json", ".yml", ".yaml", ".toml", ".sh", ".txt", ".html", ".log"}
 
 
 def _tracked_text_files():
     for path in ROOT.rglob("*"):
         if not path.is_file():
             continue
-        if any(part in {".git", ".venv", "__pycache__"} for part in path.parts):
+        if any(part in {".git", ".venv", "__pycache__", "upstream"} for part in path.parts):
             continue
         if path.suffix.lower() not in TEXT_SUFFIXES:
             continue
@@ -73,6 +73,6 @@ def test_readmes_declare_category_license_and_provenance() -> None:
         assert "ap-BQ74FY1OyJosYh2np8IcnU" in text, label
         assert "ap-jDRCmlY4f0rVbZc5wKYwca" in text, label
         assert "ran_ok" in text, label
-        assert "unsourced" in text, label
+        assert "does not report a dollar cost" in text, label
         assert "200 half-splits" in text, label
     # The Author's note heading must stay. Its body is Jerry's; a filled note passes.

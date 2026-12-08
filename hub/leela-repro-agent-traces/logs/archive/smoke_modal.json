@@ -1,0 +1,54 @@
+{
+  "status": "ok",
+  "gpu": "T4",
+  "device": "cuda",
+  "puzzles_scored": 4,
+  "n_requested": 4,
+  "has_layer13_threats_vector": true,
+  "layer13_mean_norm": 3.544100377559662,
+  "vector_keys_sample": [
+    [
+      "material_t_eg",
+      "input"
+    ],
+    [
+      "material_t_mg",
+      "input"
+    ],
+    [
+      "material_t_mg",
+      "0"
+    ],
+    [
+      "material_t_eg",
+      "0"
+    ],
+    [
+      "material_t_mg",
+      "1"
+    ],
+    [
+      "material_t_eg",
+      "1"
+    ],
+    [
+      "material_t_mg",
+      "2"
+    ],
+    [
+      "material_t_eg",
+      "2"
+    ]
+  ],
+  "files": {
+    "lc0-original.onnx": 378669553,
+    "forgotten_puzzles_without_corruptions.pkl": 5444152,
+    "data/puzzles.csv": 4705735,
+    "data/puzzle_histories.csv": 15582473,
+    "results/concept_deltas_raw.pkl": 296583799,
+    "results/puzzle_results.csv": 6652217,
+    "results/steering/gradient_vectors.pkl": 7774283,
+    "results/steering/layer_mean_norms.pkl": 233
+  },
+  "finished_utc": "2026-11-30T17:58:06.820457+00:00"
+}

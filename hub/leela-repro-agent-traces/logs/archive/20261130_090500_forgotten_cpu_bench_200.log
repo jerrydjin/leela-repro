@@ -1,0 +1,5 @@
+Running 4 shards with 2 workers
+{"shard_id": 0, "n": 50, "elapsed_sec": 8.35776093100003, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/bench_200/shard_0000.pkl"}
+{"shard_id": 1, "n": 50, "elapsed_sec": 8.505712939000091, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/bench_200/shard_0001.pkl"}
+{"shard_id": 2, "n": 50, "elapsed_sec": 8.104885506999949, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/bench_200/shard_0002.pkl"}
+{"shard_id": 3, "n": 50, "elapsed_sec": 9.04088930499995, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/bench_200/shard_0003.pkl"}

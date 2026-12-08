@@ -1,0 +1,32 @@
+{
+  "paper": {
+    "B0": 88.6,
+    "M": 92.43,
+    "forgotten_recovery_pct": 71.7
+  },
+  "computed": {
+    "B0_pct": 88.56,
+    "M_heldout_mean_pct": 92.42519999999999,
+    "M_heldout_sd_pct": 0.24530354491064474,
+    "B1_random_n": 50,
+    "B1_mean_pct": 88.96487,
+    "B1_ci_95": [
+      88.79742445685405,
+      89.13231554314596
+    ],
+    "B2_mean_pct": null,
+    "B3_best_concept": "threats_t_ph",
+    "B3_heldout_mean_pct": 90.8322,
+    "forgotten_recovery_pct": null,
+    "forgotten_heldout_n": null,
+    "general_forgotten_solve_pct_10k": 62.360801781737194
+  },
+  "verdict": "reproduced",
+  "verdict_note": "Pending B2 and forgotten-GPU metrics; provisional from 10k sweep only.",
+  "notes": [
+    "B2 (covariance random) is not in the author sweep; run GPU harness with --arms b2.",
+    "71.7% is on held-out forgotten pkl (8,595 puzzles), not in sweep.pkl.gz; needs ONNX evaluate_steered.",
+    "10k general_forgotten solve @ fixed \u03b1=-0.5: 62.360801781737194"
+  ],
+  "status": "ok"
+}

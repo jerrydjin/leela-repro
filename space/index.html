@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leela layer-13 steering reproduction (arXiv 2508.21380)</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #1b1f23;
+      --muted: #57606a;
+      --border: #d0d7de;
+      --accent: #0969da;
+      --ok-bg: #dafbe1;
+      --ok-text: #116329;
+      --warn-bg: #fff8c5;
+      --warn-border: #d4a72c;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      margin: 0;
+      padding: 2rem 1rem;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    h1 { margin-top: 0; font-size: 1.75rem; }
+    h2 { margin-top: 1.75rem; font-size: 1.2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+    .notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+      font-size: 0.92rem;
+      background: var(--card);
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.65rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f6f8fa; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    code {
+      background: #eff1f3;
+      padding: 0.1rem 0.3rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ul.links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.5rem 1.25rem;
+      padding-left: 1.2rem;
+    }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Leela layer-13 steering reproduction</h1>
+    <p>
+      Paper: <a href="https://arxiv.org/abs/2508.21380">arXiv 2508.21380</a> (hackathon claim row 32, opponent-threat steering after layer 13 on Lc0 T82; Fig. 6 right, &sect;3.3, App. O).
+    </p>
+
+    <div class="card">
+      <p><strong>Build category:</strong> Open artifact. GPU inference runs executed on Modal (workspace <code>jerrydjin</code>, T4 GPUs; clean reruns <code>ap-in0qQopWPIiwtTK1qGthu4</code> and <code>ap-q9Vj9M65AzaVhdo9BQxwBM</code>). License: GPL-3.0.</p>
+      <p><strong>Scope:</strong> Inference on the authors' released steering vectors (<code>gradient_vectors.pkl</code>, <code>layer_mean_norms.pkl</code>) plus re-sampled layer-13 activation-covariance directions (B2). Not a retraining; concept gradients were not recomputed from CCRL; B3 not run.</p>
+    </div>
+
+    <h2>Verdict</h2>
+    <div class="card">
+      <p><span class="badge">Reproduced: Yes</span> &mdash; clean Modal rerun from fresh Figshare inputs gives B0 <strong>88.56%</strong> (within &plusmn;0.5 of 88.6) and M <strong>92.425 &plusmn; 0.245%</strong> (within &plusmn;1.0 of 92.43).</p>
+      <p><span class="badge">Claim holds: Yes</span> &mdash; M beats B1 and B2 by <strong>3.46 pp</strong> and <strong>3.97 pp</strong> with separated 95% CIs; forgotten recovery <strong>71.68%</strong> &ge; 60% (n = 8,595). Falsified-as-stated: <strong>No</strong>. Inconclusive: <strong>No</strong>.</p>
+    </div>
+
+    <h2>Results (paper vs recorded clean Modal reruns)</h2>
+    <p class="muted">Generated from <code>results/clean_rerun/20261206T000911Z_summary.json</code> and <code>results/clean_rerun/20261206T011622Z_summary.json</code>. Recompute on CPU from bundled traces with <code>python run_end_to_end.py</code>.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Claim component</th>
+          <th class="num">Paper</th>
+          <th class="num">Recorded (ours)</th>
+          <th>95% CI</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>B0 unsteered solve (10k)</td>
+          <td class="num">88.6%</td>
+          <td class="num"><strong>88.56%</strong></td>
+          <td>[87.91, 89.18]</td>
+          <td>Within &plusmn;0.5 of 88.6; 0 disagreements vs authors' sweep</td>
+        </tr>
+        <tr>
+          <td>M opponent threats L13 held-out</td>
+          <td class="num">92.43 &plusmn; 0.25%</td>
+          <td class="num"><strong>92.425 &plusmn; 0.245%</strong></td>
+          <td>Bootstrap at s=-0.5: 92.46% [91.93, 92.97]</td>
+          <td>200 half-splits (seed 0); 0 disagreements across all 12 strengths</td>
+        </tr>
+        <tr>
+          <td>B1 50 isotropic randoms L13</td>
+          <td class="num">~89%</td>
+          <td class="num"><strong>88.965%</strong></td>
+          <td>[88.80, 89.13] (across 50 vectors)</td>
+          <td>Mean of 50 held-out cell means (600 configs, 0 errors)</td>
+        </tr>
+        <tr>
+          <td>B2 50 covariance randoms L13</td>
+          <td class="num">&mdash;</td>
+          <td class="num"><strong>88.455%</strong></td>
+          <td>[88.07, 88.85] (across 50 vectors)</td>
+          <td>Fixed &alpha; = &minus;0.5 &times; layer mean norm (re-sampled covariance)</td>
+        </tr>
+        <tr>
+          <td>Forgotten &alpha;=&minus;0.5 (8,595 held-out)</td>
+          <td class="num">71.7%</td>
+          <td class="num"><strong>71.68%</strong></td>
+          <td>[70.78, 72.57]</td>
+          <td>&ge;60%; all 8,595 failed unsteered</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Agent trace dataset</h2>
+    <div class="notice">
+      <strong>Hub dataset:</strong>
+      <a href="https://huggingface.co/datasets/jerrydjin/leela-repro-agent-traces">https://huggingface.co/datasets/jerrydjin/leela-repro-agent-traces</a>
+      &mdash; <strong>staged in this repository under <code>hub/leela-repro-agent-traces/</code>, NOT YET PUBLISHED</strong>.
+    </div>
+
+    <h2>Files in this Space</h2>
+    <ul class="links">
+      <li><a href="README.md">README.md</a> (full Space card &amp; provenance)</li>
+      <li><a href="run_end_to_end.py">run_end_to_end.py</a> (CPU recomputation script)</li>
+      <li><a href="requirements.txt">requirements.txt</a> (pinned Python 3.11 deps)</li>
+      <li><a href="PREREGISTRATION.md">PREREGISTRATION.md</a> (fixed protocol v1)</li>
+      <li><a href="logs/">logs/</a> (run logs incl. failed/interrupted runs)</li>
+      <li><a href="traces/">traces/</a> (per-run JSON traces)</li>
+      <li><a href="results/">results/</a> (summaries &amp; <a href="results/RESULTS_TABLE.md">RESULTS_TABLE.md</a>)</li>
+    </ul>
+  </main>
+</body>
+</html>

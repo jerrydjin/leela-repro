@@ -1,0 +1,14 @@
+START_UTC=2026-11-30T17:59:18Z
+✓ Initialized. View run at 
+https://modal.com/apps/jerrydjin/main/ap-agDP3g6PjhIKhpjGPcVAwz
+✓ Created objects.
+├── ✓ Uploaded 
+│   [repo]/modal/leela_independent_runs.py
+├── ✓ Created Function job_layer13.
+├── ✓ Created Function job_b2_covariance.
+└── ✓ Created Function job_forgotten_full.
+CUDA is available. Using GPU.
+Using device: cuda
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+Previous short run stopped after ~3 min to enable log streaming

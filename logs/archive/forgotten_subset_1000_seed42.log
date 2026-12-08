@@ -1,0 +1,89 @@
+[transformers] Disabling PyTorch because PyTorch >= 2.6 is required but found 2.4.1+cpu
+[transformers] Disabling PyTorch because PyTorch >= 2.6 is required but found 2.4.1+cpu
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"shard_id": 0, "n": 50, "elapsed_sec": 7.889739955999971, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0000.pkl"}
+{"shard_id": 1, "n": 50, "elapsed_sec": 8.18309823200002, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0001.pkl"}
+{"shard_id": 2, "n": 50, "elapsed_sec": 7.443065348000005, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0002.pkl"}
+{"shard_id": 3, "n": 50, "elapsed_sec": 7.6150793949999525, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0003.pkl"}
+{"shard_id": 4, "n": 50, "elapsed_sec": 6.117416317999982, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0004.pkl"}
+{"shard_id": 5, "n": 50, "elapsed_sec": 6.161659135999912, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0005.pkl"}
+{"shard_id": 6, "n": 50, "elapsed_sec": 7.133243867000033, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0006.pkl"}
+{"shard_id": 7, "n": 50, "elapsed_sec": 7.458141884000042, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0007.pkl"}
+{"shard_id": 8, "n": 50, "elapsed_sec": 6.794149387999937, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0008.pkl"}
+{"shard_id": 9, "n": 50, "elapsed_sec": 6.591333017000011, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0009.pkl"}
+{"shard_id": 10, "n": 50, "elapsed_sec": 6.893598157000042, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0010.pkl"}
+{"shard_id": 11, "n": 50, "elapsed_sec": 6.8421685700000126, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0011.pkl"}
+{"shard_id": 12, "n": 50, "elapsed_sec": 5.743831295999939, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0012.pkl"}
+{"shard_id": 13, "n": 50, "elapsed_sec": 6.897182527000041, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0013.pkl"}
+{"shard_id": 14, "n": 50, "elapsed_sec": 5.790518905999988, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0014.pkl"}
+{"shard_id": 15, "n": 50, "elapsed_sec": 6.587209266000059, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0015.pkl"}
+{"shard_id": 16, "n": 50, "elapsed_sec": 6.862848207999946, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0016.pkl"}
+{"shard_id": 17, "n": 50, "elapsed_sec": 7.234813744000007, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0017.pkl"}
+{"shard_id": 18, "n": 50, "elapsed_sec": 6.696907680999971, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0018.pkl"}
+{"shard_id": 19, "n": 50, "elapsed_sec": 6.336574699999915, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42/shard_0019.pkl"}
+No CUDA GPU detected. Using CPU.
+Using device: cpu
+No CUDA GPU detected. Using CPU.
+Using device: cpu
+No CUDA GPU detected. Using CPU.
+Using device: cpu
+No CUDA GPU detected. Using CPU.
+Using device: cpu
+No CUDA GPU detected. Using CPU.
+Using device: cpu
+No CUDA GPU detected. Using CPU.
+Using device: cpu
+No CUDA GPU detected. Using CPU.
+Using device: cpu
+No CUDA GPU detected. Using CPU.
+Using device: cpu
+No CUDA GPU detected. Using CPU.
+Using device: cpu
+No CUDA GPU detected. Using CPU.
+Using device: cpu
+No CUDA GPU detected. Using CPU.
+Using device: cpu
+No CUDA GPU detected. Using CPU.
+Using device: cpu
+No CUDA GPU detected. Using CPU.
+Using device: cpu
+No CUDA GPU detected. Using CPU.
+Using device: cpu
+No CUDA GPU detected. Using CPU.
+Using device: cpu
+No CUDA GPU detected. Using CPU.
+Using device: cpu
+No CUDA GPU detected. Using CPU.
+Using device: cpu
+No CUDA GPU detected. Using CPU.
+Using device: cpu
+No CUDA GPU detected. Using CPU.
+Using device: cpu
+No CUDA GPU detected. Using CPU.
+Using device: cpu
+{
+  "run_type": "independent_onnx_rerun",
+  "mode": "subset",
+  "n_evaluated": 1000,
+  "n_full_heldout_population": 8595,
+  "subset_seed": 42,
+  "n_baseline_unsolved": 1000,
+  "n_recovered": 697,
+  "recovery_pct": 69.69999999999999,
+  "recovery_ci_95": [
+    66.8,
+    72.5
+  ],
+  "bootstrap_resamples": 1000,
+  "bootstrap_seed": 0,
+  "paper_recovery_pct": 71.7,
+  "claim_holds_bar_pct": 60.0,
+  "falsified_bar_pct": 50.0,
+  "forgotten_verdict_line": "forgotten arm supports claim-holds (>=60% recovery)",
+  "resume_command": "python3 scripts/forgotten_cpu_sharded.py --subset 1000 --subset-seed 42 --workers 2 --torch-threads 2 --shard-size 50 --resume",
+  "output_dir": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/subset_n1000_seed42",
+  "log": "/agent/repos/tmp-f4c0520b93fe6b72/logs/20261130_090537_forgotten_cpu_subset_n1000_seed42.log",
+  "throughput_puzzles_per_sec": 13.730310862481476,
+  "wall_sec": 72.83156295699996
+}

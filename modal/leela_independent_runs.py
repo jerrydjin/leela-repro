@@ -1,5 +1,5 @@
 """
-Independent Leela reproduction on Modal (workspace: jerrydjin).
+Sharded Leela rerun on Modal (workspace: jerrydjin).
 
 Sharded T4 run: one Modal function call per (vector, layer, strength)
 config, mapped over 20 T4 containers. Results land on the

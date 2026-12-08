@@ -1,0 +1,37 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/jerrydjin/main/ap-CGrr0PwUOtMO9HJ84NSeJX
+✓ Created objects.
+├── ✓ Uploaded [box-path]
+├── ✓ Created Function salvage_from_outputs.
+├── ✓ Created Function ConfigWorker.*.
+├── ✓ Created Function orchestrate.
+├── ✓ Created Function run_forgotten.
+├── ✓ Created Function prepare_b2.
+└── ✓ Created Function aggregate_remote.
+{
+  "status": "spawned",
+  "function_call_id": "fc-01M8PZTGAJ8F0DT6WNWJ6SA92M",
+  "app": "leela-independent-repro-jerrydjin",
+  "job": "all",
+  "include_forgotten": true,
+  "max_containers": 20,
+  "gpu": "T4",
+  "spend_cap_usd": 60.0,
+  "t4_usd_per_hour": 0.59,
+  "commands": {
+    "logs": "modal app logs <app-id>",
+    "progress": "modal volume get leela-repro-artifacts 
+/independent_runs/progress.json .",
+    "list_hashes": "modal volume ls leela-repro-artifacts 
+/independent_runs/configs",
+    "aggregate": "modal run modal/leela_independent_runs.py::aggregate"
+  },
+  "note": "Relaunch with: modal run --detach 
+modal/leela_independent_runs.py::main --job all --include-forgotten"
+}
+orchestrate start job=all include_forgotten=True max_containers=20 cap=$60.0
+PROGRESS {"phase": "start", "utc": "2026-11-30T19:45:06.292639+00:00", "job": "all", "max_containers": 20}
+[modal-client] 2026-11-30T19:45:11+0000 Timed out waiting for final app logs.
+✓ App completed. View run at 
+https://modal.com/apps/jerrydjin/main/ap-CGrr0PwUOtMO9HJ84NSeJX

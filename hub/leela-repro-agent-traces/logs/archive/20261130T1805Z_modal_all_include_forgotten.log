@@ -1,0 +1,39 @@
+START_UTC=2026-11-30T18:05:12Z
+✓ Initialized. View run at 
+https://modal.com/apps/jerrydjin/main/ap-BQ74FY1OyJosYh2np8IcnU
+✓ Created objects.
+├── ✓ Uploaded 
+│   [repo]/modal/leela_independent_runs.py
+├── ✓ Created Function job_b2_covariance.
+├── ✓ Created Function job_layer13.
+└── ✓ Created Function job_forgotten_full.
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+CUDA is available. Using GPU.
+Added 50 random-direction baseline vectors (seed=42)
+Concepts: ['material_t_mg', 'material_t_eg', 'material_t_ph', 'imbalance_t_mg', 'imbalance_t_eg', 'imbalance_t_ph', 'pawns_t_mg', 'pawns_t_eg', 'pawns_t_ph', 'knights_mine_mg', 'knights_mine_eg', 'knights_mine_ph', 'knights_opponent_mg', 'knights_opponent_eg', 'knights_opponent_ph', 'knights_t_mg', 'knights_t_eg', 'knights_t_ph', 'bishops_mine_mg', 'bishops_mine_eg', 'bishops_mine_ph', 'bishops_opponent_mg', 'bishops_opponent_eg', 'bishops_opponent_ph', 'bishops_t_mg', 'bishops_t_eg', 'bishops_t_ph', 'rooks_mine_mg', 'rooks_mine_eg', 'rooks_mine_ph', 'rooks_opponent_mg', 'rooks_opponent_eg', 'rooks_opponent_ph', 'rooks_t_mg', 'rooks_t_eg', 'rooks_t_ph', 'queens_mine_mg', 'queens_mine_eg', 'queens_mine_ph', 'queens_opponent_mg', 'queens_opponent_eg', 'queens_opponent_ph', 'queens_t_mg', 'queens_t_eg', 'queens_t_ph', 'mobility_mine_mg', 'mobility_mine_eg', 'mobility_mine_ph', 'mobility_opponent_mg', 'mobility_opponent_eg', 'mobility_opponent_ph', 'mobility_t_mg', 'mobility_t_eg', 'mobility_t_ph', 'king_safety_mine_mg', 'king_safety_mine_eg', 'king_safety_mine_ph', 'king_safety_opponent_mg', 'king_safety_opponent_eg', 'king_safety_opponent_ph', 'king_safety_t_mg', 'king_safety_t_eg', 'king_safety_t_ph', 'threats_mine_mg', 'threats_mine_eg', 'threats_mine_ph', 'threats_opponent_mg', 'threats_opponent_eg', 'threats_opponent_ph', 'threats_t_mg', 'threats_t_eg', 'threats_t_ph', 'passed_pawns_mine_mg', 'passed_pawns_mine_eg', 'passed_pawns_mine_ph', 'passed_pawns_opponent_mg', 'passed_pawns_opponent_eg', 'passed_pawns_opponent_ph', 'passed_pawns_t_mg', 'passed_pawns_t_eg', 'passed_pawns_t_ph', 'space_mine_mg', 'space_mine_eg', 'space_mine_ph', 'space_opponent_mg', 'space_opponent_eg', 'space_opponent_ph', 'space_t_mg', 'space_t_eg', 'space_t_ph', 'total_t_mg', 'total_t_eg', 'total_t_ph', 'total_eval', 'random_v0', 'random_v1', 'random_v2', 'random_v3', 'random_v4', 'random_v5', 'random_v6', 'random_v7', 'random_v8', 'random_v9', 'random_v10', 'random_v11', 'random_v12', 'random_v13', 'random_v14', 'random_v15', 'random_v16', 'random_v17', 'random_v18', 'random_v19', 'random_v20', 'random_v21', 'random_v22', 'random_v23', 'random_v24', 'random_v25', 'random_v26', 'random_v27', 'random_v28', 'random_v29', 'random_v30', 'random_v31', 'random_v32', 'random_v33', 'random_v34', 'random_v35', 'random_v36', 'random_v37', 'random_v38', 'random_v39', 'random_v40', 'random_v41', 'random_v42', 'random_v43', 'random_v44', 'random_v45', 'random_v46', 'random_v47', 'random_v48', 'random_v49']
+Layers: [13]
+Strengths: [-1.5, -1.25, -1.0, -0.75, -0.5, -0.25, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5]
+Loading model from /artifacts/lc0-original.onnx...
+Using device: cuda
+All gradients and layer norms cached; skipping concept deltas and board sampling
+Computing gradient vectors...
+Gradients: 0 new, 2304 total
+Loading puzzles from /artifacts/data/puzzles.csv...
+  10000 puzzles
+Computing baseline (no steering)...
+  baseline PV: 88.6%
+Baseline PV: 88.6%
+[1/1728] material_t_mg L13 s=-1.5: PV=73.6% net=-1496 (0.6/min, ETA=2691.3min)
+[2/1728] material_t_mg L13 s=-1.25: PV=75.8% net=-1281 (0.6/min, ETA=2714.6min)
+[3/1728] material_t_mg L13 s=-1.0: PV=78.0% net=-1058 (0.6/min, ETA=2697.0min)
+[4/1728] material_t_mg L13 s=-0.75: PV=80.0% net=-856 (0.6/min, ETA=2703.1min)
+Stopping app - user stopped from CLI.
+Disconnecting from Modal - This will terminate your Modal app in a few seconds.
+
+[modal-client] 2026-11-30T18:14:46+0000 Timed out waiting for final app logs.
+✓ App aborted. View run at 
+https://modal.com/apps/jerrydjin/main/ap-BQ74FY1OyJosYh2np8IcnU
+FULLJOBS_EXIT=0
+END_UTC=2026-11-30T18:14:46Z
+NOTE 2026-11-30T18:15:12Z: aborted all-concepts sweep (0.6/min, ~45h). Restarting M+B1 only, 24h timeout. B0 baseline 88.6% already measured.

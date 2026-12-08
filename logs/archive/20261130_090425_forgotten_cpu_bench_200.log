@@ -1,0 +1,2 @@
+Running 4 shards with 2 workers
+{"shard_id": 1, "n": 50, "elapsed_sec": 7.745928583000023, "path": "/agent/repos/tmp-f4c0520b93fe6b72/results/forgotten_cpu/bench_200/shard_0001.pkl"}

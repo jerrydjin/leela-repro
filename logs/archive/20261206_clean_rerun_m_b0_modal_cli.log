@@ -1,0 +1,58 @@
+✓ Initialized. View run at 
+https://modal.com/apps/jerrydjin/main/ap-in0qQopWPIiwtTK1qGthu4
+✓ Created objects.
+├── ✓ Uploaded [repo]/modal/clean_rerun_m_b0.py
+├── ✓ Created Function fetch_inputs.
+└── ✓ Created Function Worker.*.
+app_id=ap-in0qQopWPIiwtTK1qGthu4 started=2026-12-06T00:09:13.304795+00:00
+{"inputs": [["lc0-original.onnx", 
+"acedf20645a10d648a78244c78c52dbc88df523cdaa309177d72112c9e099c90"], 
+["puzzles.csv", 
+"099d54e681a07b9e82b4462aaf5436a6e833edc6f56b92ea7c2d2413f7efbe48"], 
+["steering.tar.gz", 
+"122027d58186f124f6444dc7fc9e9fe8b5375cf2da01fd9ded0dcf9c87874421"]]}
+CUDA is available. Using GPU.
+Using device: cuda
+CUDA is available. Using GPU.
+Using device: cuda
+CUDA is available. Using GPU.
+Using device: cuda
+CUDA is available. Using GPU.
+CUDA is available. Using GPU.
+Using device: cuda
+Using device: cuda
+CUDA is available. Using GPU.
+Using device: cuda
+CUDA is available. Using GPU.
+Using device: cuda
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+/usr/local/lib/python3.11/site-packages/onnx2torch/node_converters/slice.py:63: UserWarning: Using a non-tuple sequence for multidimensional indexing is deprecated and will be changed in pytorch 2.9; use x[tuple(seq)] instead of x[seq]. In pytorch 2.9 this will be interpreted as tensor index, x[torch.tensor(seq)], which will result either in an error or a different result (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/python_variable_indexing.cpp:375.)
+  x = x[pos_axes_slices]
+B0 baseline.pkl PV=88.56% in 99.1s
+M threats_opponent_ph_L13_s-1.5.pkl PV=90.79% in 99.7s
+M threats_opponent_ph_L13_s-1.25.pkl PV=91.35% in 102.4s
+M threats_opponent_ph_L13_s-1.0.pkl PV=91.98% in 102.7s
+M threats_opponent_ph_L13_s-0.75.pkl PV=92.35% in 103.4s
+M threats_opponent_ph_L13_s-0.5.pkl PV=92.46% in 117.6s
+M threats_opponent_ph_L13_s-0.25.pkl PV=91.83% in 102.6s
+M threats_opponent_ph_L13_s0.25.pkl PV=83.68% in 95.8s
+M threats_opponent_ph_L13_s0.5.pkl PV=62.05% in 86.9s
+M threats_opponent_ph_L13_s0.75.pkl PV=38.34% in 81.3s
+M threats_opponent_ph_L13_s1.0.pkl PV=45.46% in 83.8s
+M threats_opponent_ph_L13_s1.25.pkl PV=54.12% in 86.1s
+M threats_opponent_ph_L13_s1.5.pkl PV=58.57% in 101.3s
+wrote traces/20261206T000911Z_clean_modal_rerun_m_b0.json
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/jerrydjin/main/ap-in0qQopWPIiwtTK1qGthu4
